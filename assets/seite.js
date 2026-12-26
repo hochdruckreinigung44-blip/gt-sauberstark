@@ -33,13 +33,13 @@
   highlight();
 
   const photos = [
-    {file:'deckenprofile',caption:'Deckenprofile unter Leitungen und Lüftungsrohr'},
-    {file:'unterkonstruktion',caption:'Abgehängtes Profilraster vor der Beplankung'}
+    {file:'deckenprofile.jpg',caption:'Deckenprofile unter Leitungen und Lüftungsrohr'},
+    {file:'unterkonstruktion.jpg',caption:'Abgehängtes Profilraster vor der Beplankung'}
   ];
   let slide = 0;
   all('[data-change]').forEach(button=>button.addEventListener('click',()=>{
     slide = (slide+Number(button.dataset.change)+photos.length)%photos.length;
-    one('.cover img').src='bilder/'+photos[slide].file+'.jpg';
+    one('.cover img').src='bilder/'+photos[slide].file;
     one('.serial b').textContent=String(slide+1).padStart(2,'0');
     one('.serial').classList.toggle('next',!!slide);
     one('.serial').setAttribute('aria-label',photos[slide].caption);
@@ -53,18 +53,20 @@
   const groups = [
     photos,
     [
-      ...sheet('trockenbau',[2264,1660],[68,252,432,398,532],[
+      ...sheet('trockenbau.jpg',[2264,1660],[68,252,432,398,532],[
         'Offene Stelle in der Dachschräge','Eingesetzte Platte an der Wand','Armierung am Plattenstoß',
         'Verspachteln an der Dachschräge','Geschlossene Stelle in der Dachschräge'
       ]),
-      ...sheet('trockenbau',[2264,1660],[68,1036,360,328,439],[
+      ...sheet('trockenbau.jpg',[2264,1660],[68,1036,360,328,439],[
         'Blick in den Dachraum','OSB-Beplankung an der Wand','Metallprofile am Fenster',
         'Anschluss am Dachfenster','Wand im Treppenbereich','Treppenöffnung unter dem Dachfenster'
       ])
     ],
-    sheet('spachtelarbeiten',[1798,1020],[64,266,424,398,500],[
-      'Wandfläche vor dem Spachteln','Spachtelmasse an der Wand auftragen','Übergang am Türsturz glätten','Bearbeitete Wandfläche am Fenster'
-    ])
+    [
+      {file:'wand-spachteln.png',caption:'Spachtelmasse an der Wand auftragen'},
+      {file:'tuersturz.png',caption:'Übergang am Türsturz glätten'},
+      {file:'wand-fenster.png',caption:'Bearbeitete Wandfläche am Fenster'}
+    ]
   ];
   const gallery = one('#gallery');
   let group=0, photo=0, opener=null, startPoint;
@@ -72,20 +74,20 @@
     const list=groups[group];
     photo=(n+list.length)%list.length;
     const item=list[photo];
-    const rect=item.rect||[1152,1536,0,0,1152,1536];
+    const rect=item.rect || (item.file.endsWith('.png') ? [398,501,0,0,398,501] : [1152,1536,0,0,1152,1536]);
     const frame=document.createElement('span');
     frame.className='crop';
     ['w','h','x','y','cw','ch'].forEach((key,i)=>frame.style.setProperty('--'+key,rect[i]));
     frame.style.width='min(100%, '+rect[4]+'px, calc(var(--ph) * '+rect[4]+' / '+rect[5]+'))';
     const img=new Image();
     img.alt=item.caption;
-    img.src='bilder/'+item.file+'.jpg';
+    img.src='bilder/'+item.file;
     frame.append(img);
     one('#picture').replaceChildren(frame);
     one('#g-count').textContent='Bild '+(photo+1)+' von '+list.length;
     one('#g-caption').textContent=item.caption;
     one('#sheet').href=img.src;
-    one('#sheet').textContent=item.rect ? 'Ganzes Referenzblatt öffnen':'Originalfoto öffnen';
+    one('#sheet').textContent=item.rect ? 'Ganzes Referenzblatt öffnen':'Einzelfoto öffnen';
   }
   all('.project').forEach(button=>button.addEventListener('click',()=>{
     group=Number(button.dataset.group);
