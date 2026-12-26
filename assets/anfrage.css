@@ -1,0 +1,135 @@
+#anfrage {
+  padding-block:clamp(3.75rem,7vw,7.5rem);
+  background:#f3f4f3;
+  color:var(--ink);
+  overflow-wrap:anywhere;
+}
+#anfrage [hidden] {display:none!important}
+#anfrage h2 {margin-bottom:clamp(1.75rem,3vw,3rem)}
+#anfrage #requestForm {
+  display:grid;
+  grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);
+  align-items:start;
+  gap:clamp(1.75rem,5vw,5rem);
+}
+#anfrage .rq-fields {display:flex;flex-direction:column;min-width:0}
+#anfrage .rq-note {margin:0 0 1.4rem;color:#425157;line-height:1.55;font-size:1rem}
+#anfrage :is(input,textarea,select,button,summary) {
+  font:inherit;
+  letter-spacing:normal;
+  text-transform:none;
+  line-height:1.45;
+  border-radius:4px;
+  min-width:0;
+  scroll-margin-top:8.5rem;
+}
+#anfrage :is(label,legend,summary) {
+  font-size:.9375rem;
+  display:block;
+  line-height:1.4;
+  font-weight:700;
+  margin:0 0 .45rem;
+  color:inherit;
+}
+#anfrage :is(input:not([type="checkbox"]),textarea,select) {
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-height:3rem;
+  border:1px solid #b7c1c3;
+  background:#fff;
+  padding:.75rem .9rem;
+  color:var(--ink);
+  font-size:1rem;
+  font-weight:500;
+}
+#anfrage input[type="date"] {appearance:none;height:3.1rem}
+#anfrage select {
+  appearance:none;
+  padding-right:2.4rem;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230c171c' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right .75rem center/1.3rem no-repeat;
+  text-overflow:ellipsis;
+  cursor:pointer;
+}
+#anfrage textarea {resize:vertical}
+#anfrage :is(input,textarea)::placeholder {color:#687579;opacity:1}
+#anfrage :is(input,textarea,select,button,a,summary):focus-visible {
+  outline:3px solid #b95600;
+  outline-offset:3px;
+}
+#anfrage .rq-summary :is(input,textarea,select,button,a):focus-visible {outline-color:var(--orange)}
+#anfrage fieldset {border:0;padding:0;margin:1.45rem 0 0;min-width:0}
+#anfrage legend {padding:0}
+#anfrage #workChecks {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.15rem .8rem}
+#anfrage #workChecks label {
+  display:flex;
+  align-items:center;
+  gap:.65rem;
+  min-height:2.55rem;
+  margin:0;
+  cursor:pointer;
+  font-weight:500;
+}
+#anfrage input[type="checkbox"] {
+  width:1.15rem;
+  height:1.15rem;
+  flex:0 0 auto;
+  margin:0;
+  accent-color:var(--ink);
+  cursor:pointer;
+}
+#anfrage .rq-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.3rem}
+#anfrage .rq-row>div {min-width:0;display:flex;flex-direction:column}
+#anfrage .rq-row label {flex-grow:1}
+#anfrage #rq-details {border-block:1px solid #c9d0d1;margin:1.45rem 0;padding:0}
+#anfrage #rq-details[open] {padding-bottom:1.4rem}
+#anfrage #rq-details summary {
+  position:relative;
+  margin:0;
+  padding:1rem 2rem 1rem 0;
+  cursor:pointer;
+  list-style:none;
+  font-size:1rem;
+}
+#anfrage #rq-details summary span {color:#516067;font-weight:500}
+#anfrage summary::-webkit-details-marker {display:none}
+#anfrage #rq-details summary::after {position:absolute;content:"+";right:.25rem;top:50%;transform:translateY(-50%);font-size:1.7rem;font-weight:500}
+#anfrage #rq-details[open] summary::after {content:"−"}
+#anfrage #rq-details .rq-row:first-of-type {margin-top:.25rem}
+#anfrage [aria-invalid="true"] {border-color:#a52920!important}
+#anfrage .rq-error {color:#a12920;font-size:.925rem;font-weight:600;line-height:1.4;margin:.45rem 0 0}
+#anfrage .rq-summary {
+  background:var(--ink);
+  color:#fff;
+  padding:clamp(1.4rem,3vw,3.2rem);
+  border-radius:4px;
+  min-width:0;
+  position:sticky;
+  top:7rem;
+}
+#anfrage .rq-summary h3 {margin:0;font-size:clamp(1.5rem,2.1vw,2.15rem);line-height:1.15;letter-spacing:-.03em;color:#fff}
+#anfrage .rq-summary dl {margin:1.4rem 0 1.8rem;padding:0;font-size:.9375rem;line-height:1.55}
+#anfrage .rq-summary dl div {display:flex;justify-content:space-between;align-items:baseline;gap:.45rem 1rem;flex-wrap:wrap;padding:.8rem 0;border-bottom:1px solid #354248}
+#anfrage .rq-summary dt {color:#bcc8cd}
+#anfrage .rq-summary dd {margin:0 0 0 auto;text-align:right;font-weight:700;color:#fff}
+#anfrage .rq-summary button {display:flex;align-items:center;justify-content:center;gap:.55rem;width:100%;cursor:pointer;padding:.9rem .6rem;font-weight:800;font-size:1rem}
+#anfrage .rq-submit {background:var(--orange);color:var(--ink);border:0}
+#anfrage .rq-submit:hover {background:#ffad53}
+#anfrage .rq-copy {background:transparent;color:#fff;border:1px solid #687880;margin-top:.7rem}
+#anfrage .rq-copy:hover {border-color:#fff}
+#anfrage .rq-summary p {font-size:.925rem;line-height:1.6;margin:1.15rem 0 .5rem;color:#c5d0d4}
+#anfrage .rq-summary a {color:#fff;text-decoration:underline;text-underline-offset:.2em;font-size:.9rem}
+#anfrage .rq-summary .rq-feedback {color:#ffd39e}
+#anfrage .rq-feedback:empty {margin:0}
+#anfrage #rq-manual {margin-top:1.25rem}
+#anfrage #rq-manual p {margin-top:.45rem}
+@media (max-width:60rem) {
+  #anfrage #requestForm {grid-template-columns:minmax(0,1fr)}
+  #anfrage .rq-summary {position:static}
+}
+@media (max-width:37.5rem) {
+  #anfrage .rq-row,#anfrage #workChecks {grid-template-columns:minmax(0,1fr)}
+  #anfrage #workChecks label {min-height:2.75rem}
+  #anfrage #rq-details summary {font-size:.95rem}
+  #anfrage .rq-summary {padding:1.25rem}
+}

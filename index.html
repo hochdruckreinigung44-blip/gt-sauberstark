@@ -1,1068 +1,270 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0e1619">
-
-<title>G&T Sauberstark GbR | Dienstleistungen</title>
-
-<style>
-:root{
-  --bg:#0e1619;
-  --panel:#1b272c;
-  --orange:#ff812b;
-  --border:#405158;
-  --muted:#bdc6ca;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  background:var(--bg);
-  color:#fff;
-  font-family:Arial,Helvetica,sans-serif;
-  line-height:1.6;
-}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-a{color:inherit}
-.wrap{max-width:1120px;margin:auto}
-section{padding:65px 6%}
-h1,h2,h3{line-height:1.2}
-h1{font-size:clamp(30px,5vw,48px)}
-h2{font-size:clamp(27px,4vw,39px)}
-p{color:var(--muted)}
-.kicker{
-  color:var(--orange);
-  font-size:13px;
-  font-weight:bold;
-  letter-spacing:2px;
-  text-transform:uppercase;
-}
-.btn{
-  background:var(--orange);
-  color:#151515;
-  border:0;
-  border-radius:8px;
-  padding:14px 20px;
-  font-weight:800;
-  cursor:pointer;
-}
-.btn:hover{background:#ffa05a}
-
-/* KOPFBEREICH MIT LOGO */
-
-header{
-  background:#0b1316;
-  border-bottom:2px solid var(--orange);
-}
-.header-inner{
-  max-width:1200px;
-  margin:auto;
-  padding:20px 6%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:25px;
-}
-.brand{
-  display:flex;
-  align-items:center;
-  gap:15px;
-}
-.brand img{
-  width:125px;
-  height:125px;
-  object-fit:contain;
-  border-radius:12px;
-}
-.brand-name{
-  font-size:clamp(20px,3vw,29px);
-  font-weight:900;
-  line-height:1.15;
-}
-.brand-name span{color:var(--orange)}
-.brand-name small{
-  display:block;
-  color:#d7dfe1;
-  font-size:14px;
-  letter-spacing:3px;
-  margin-top:6px;
-}
-nav{
-  display:flex;
-  gap:24px;
-  flex-wrap:wrap;
-}
-nav a{
-  font-weight:bold;
-  text-decoration:none;
-  font-size:15px;
-}
-nav a:hover{color:var(--orange)}
-
-/* DIENSTLEISTUNGEN */
-
-.intro{margin-bottom:30px}
-.services{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
-}
-.service{
-  width:100%;
-  min-height:185px;
-  text-align:left;
-  padding:25px;
-  background:var(--panel);
-  color:white;
-  border:1px solid var(--border);
-  border-radius:13px;
-  transition:.2s;
-}
-.service:hover,
-.service:focus-visible,
-.service[aria-pressed=true]{
-  border-color:var(--orange);
-  transform:translateY(-3px);
-  outline:none;
-}
-.service .symbol{
-  font-size:29px;
-  margin-bottom:10px;
-}
-.service h3{
-  font-size:19px;
-  margin:8px 0;
-}
-.service p{
-  font-size:14px;
-  margin:8px 0;
-}
-.service .link{
-  display:block;
-  color:var(--orange);
-  font-size:13px;
-  margin-top:15px;
-  font-weight:bold;
-}
-
-/* ANFRAGE */
-
-.request-section{
-  background:#131e22;
-  border-top:1px solid var(--border);
-}
-.form-layout{
-  display:grid;
-  grid-template-columns:1.1fr .9fr;
-  align-items:start;
-  gap:24px;
-}
-.panel{
-  padding:26px;
-  border-radius:14px;
-  background:var(--panel);
-  border:1px solid var(--border);
-}
-label{
-  display:block;
-  font-size:14px;
-  font-weight:bold;
-  margin:16px 0 7px;
-}
-input,select,textarea{
-  width:100%;
-  background:#111b1f;
-  border:1px solid #61747c;
-  color:white;
-  padding:12px;
-  border-radius:7px;
-}
-input:focus,
-select:focus,
-textarea:focus{
-  outline:2px solid var(--orange);
-}
-textarea{
-  min-height:115px;
-  resize:vertical;
-}
-.two{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:16px;
-}
-.checks{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:9px;
-  margin:15px 0;
-}
-.check{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-size:14px;
-  font-weight:normal;
-  margin:0;
-}
-.check input{
-  width:18px;
-  height:18px;
-  accent-color:var(--orange);
-}
-.summary{
-  background:#eae6de;
-  color:#172026;
-}
-.summary h3{
-  margin-top:0;
-  padding-bottom:15px;
-  border-bottom:2px solid var(--orange);
-}
-.summary-row{
-  padding:13px 0;
-  border-bottom:1px solid #c5c8c5;
-}
-.summary-row span{
-  display:block;
-  font-size:12px;
-  color:#526066;
-}
-.summary-row strong{
-  display:block;
-  font-size:15px;
-  overflow-wrap:anywhere;
-}
-.summary .btn{
-  width:100%;
-  margin-top:22px;
-}
-.summary p{
-  font-size:12px;
-  color:#5d6568;
-}
-[hidden]{display:none!important}
-
-/* KONTAKT */
-
-.contact{
-  padding:55px 6%;
-  background:#18262b;
-  text-align:center;
-}
-.contact a{
-  display:inline-block;
-  color:var(--orange);
-  font-weight:bold;
-  text-decoration:none;
-  margin:7px;
-}
-footer{
-  border-top:1px solid var(--border);
-  padding:27px;
-  text-align:center;
-  font-size:13px;
-}
-footer a{
-  margin:0 12px;
-  text-decoration:none;
-}
-footer a:hover{color:var(--orange)}
-
-@media(max-width:850px){
-  .services{grid-template-columns:repeat(2,1fr)}
-  .form-layout{grid-template-columns:1fr}
-}
-@media(max-width:600px){
-  .header-inner{
-    flex-direction:column;
-    text-align:center;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trockenbau &amp; Innenausbau in Herne | G&amp;T Sauberstark</title>
+  <meta name="description" content="G&amp;T Sauberstark GbR aus Herne übernimmt Trockenbau, abgehängte Decken und Spachtelarbeiten im Ruhrgebiet. Unsere Referenzen ansehen und ein Angebot anfragen.">
+  <meta name="theme-color" content="#080f14">
+  <link rel="canonical" href="https://gtsauberstarkgbr.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="G&amp;T Sauberstark – Trockenbau &amp; Innenausbau in Herne">
+  <meta property="og:description" content="Trockenbau im Ruhrgebiet. Sehen Sie unsere Arbeiten an Wänden, Dachschrägen und Decken.">
+  <meta property="og:url" content="https://gtsauberstarkgbr.com/">
+  <meta property="og:image" content="https://gtsauberstarkgbr.com/logo-header.png">
+  <link rel="icon" href="assets/gt.svg">
+  <link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/seite.css">
+  <link rel="stylesheet" href="assets/anfrage.css">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"HomeAndConstructionBusiness",
+    "name":"G&T Sauberstark GbR",
+    "url":"https://gtsauberstarkgbr.com/",
+    "logo":"https://gtsauberstarkgbr.com/logo-header.png",
+    "image":"https://gtsauberstarkgbr.com/bilder/deckenprofile.jpg",
+    "telephone":"+4917664951829",
+    "email":"hochdruckreinigung44@gmail.com",
+    "address":{"@type":"PostalAddress","streetAddress":"Wittenbergstraße 18","postalCode":"44651","addressLocality":"Herne","addressCountry":"DE"},
+    "areaServed":["Herne","Ruhrgebiet"],
+    "description":"Trockenbau, Innenausbau und Spachtelarbeiten in Herne und im Ruhrgebiet."
   }
-  .brand{
-    flex-direction:column;
-    gap:10px;
-  }
-  .brand img{
-    width:110px;
-    height:110px;
-  }
-  nav{justify-content:center}
-  section{padding:50px 5%}
-  .services,.two,.checks{
-    grid-template-columns:1fr;
-  }
-}
-</style>
+  </script>
+  <script src="assets/seite.js" defer></script>
+  <script src="assets/anfrage.js" defer></script>
 </head>
-
-<body>
-
-<header>
-  <div class="header-inner">
-
-    <div class="brand">
-      <img src="logo-header.png"
-           alt="G&T Sauberstark Logo">
-      <div class="brand-name">
-        G&T<br>
-        <span>SAUBERSTARK</span>
-        <small>GbR</small>
-      </div>
-    </div>
-
-    <nav>
-      <a href="#leistungen">Dienstleistungen</a>
-      <a href="#anfrage">Anfrage</a>
+<body id="start">
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="telefon" viewBox="0 0 24 24"><path d="M7.8 3H4.4A1.5 1.5 0 0 0 3 4.7C3.9 13.3 10.7 20.1 19.3 21a1.5 1.5 0 0 0 1.7-1.4v-3.4a1.5 1.5 0 0 0-1.2-1.5l-3.4-.8a1.5 1.5 0 0 0-1.5.5l-1.3 1.5a15.6 15.6 0 0 1-5.5-5.5l1.5-1.3a1.5 1.5 0 0 0 .5-1.5l-.8-3.4A1.5 1.5 0 0 0 7.8 3Z"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="bilder" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.7"/><path d="m21 15-5-4-10 10"/></symbol>
+  <symbol id="lupe" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M10.5 7v7M7 10.5h7m2 5.5 5.5 5.5"/></symbol>
+  <symbol id="links" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="rechts" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="zu" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+  <symbol id="ort" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+</svg>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="#start" aria-label="G&amp;T Sauberstark Startseite"><img src="logo-header.png" width="2172" height="724" alt="G&amp;T Sauberstark GbR"></a>
+    <nav id="nav" aria-label="Hauptmenü">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#referenzen">Referenzen</a>
+      <a href="#betrieb">Über uns</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
-
+    <a class="phone" href="tel:+4917664951829" aria-label="0176 64951829 anrufen"><svg class="ic"><use href="#telefon"/></svg><span>0176 64951829</span></a>
+    <button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menü öffnen"><i></i><i></i><i></i></button>
   </div>
 </header>
-
-<main>
-
-<section id="leistungen">
-  <div class="wrap">
-
-    <div class="intro">
-      <div class="kicker">G&T Sauberstark GbR</div>
-
-      <h1>UNSERE DIENSTLEISTUNGEN</h1>
-
-      <p>
-        Trockenbau, Reinigung, Entrümpelung und weitere
-        Dienstleistungen in Herne und Umgebung.
-        Wählen Sie Ihre gewünschte Leistung.
-      </p>
-    </div>
-
-    <div class="services">
-
-      <button class="service"
-              type="button"
-              data-service="trockenbau">
-       
-        <h3>Trockenbau & Spachteln</h3>
-        <p>
-          Trennwände, Beplankung,
-          Spachtelarbeiten Q1–Q4 und Schleifen.
-        </p>
-        <span class="link">Jetzt anfragen →</span>
-      </button>
-
-      <button class="service"
-              type="button"
-              data-service="reinigung">
-       
-        
-        <h3>Gebäudereinigung</h3>
-        <p>
-          Unterhaltsreinigung, Grundreinigung,
-          Fenster- und Bauendreinigung.
-        </p>
-        <span class="link">Jetzt anfragen →</span>
-      </button>
-
-      <button class="service"
-              type="button"
-              data-service="entruempelung">
-
-
-  
-        <h3>Entrümpelung</h3>
-        <p>
-          Wohnungen, Keller, Garagen,
-          Abtransport und Entsorgung.
-        </p>
-        <span class="link">Jetzt anfragen →</span>
-      </button>
-
-      <button class="service"
-              type="button"
-              data-service="hochdruck">
-        
-        <h3>Hochdruckreinigung</h3>
-        <p>
-          Terrassen, Einfahrten,
-          Pflastersteine und Außenflächen.
-        </p>
-        <span class="link">Jetzt anfragen →</span>
-      </button>
-
-      <button class="service"
-              type="button"
-              data-service="garten">
-        <
-        <h3>Gartenpflege</h3>
-        <p>
-          Rasenmähen, Heckenschnitt,
-          Unkrautentfernung und Gartenpflege.
-        </p>
-        <span class="link">Jetzt anfragen →</span>
-      </button>
-
-      <button class="service"
-              type="button"
-              data-service="hausmeister">
-        
-        <h3>Hausmeisterhilfe</h3>
-        <p>
-          Objektbetreuung, Außenanlagenpflege
-          und kleinere Hilfsarbeiten.
-        </p>
-        <span class="link">Jetzt anfragen →</span>
-      </button>
-
-      <button class="service"
-              type="button"
-              data-service="montage">
-        
-        <h3>Montagehilfe</h3>
-        <p>
-          Möbelmontage, Demontage,
-          Küchenmontagehilfe und Unterstützung.
-        </p>
-        <span class="link">Jetzt anfragen →</span>
-      </button>
-
-    </div>
-
-  </div>
-</section>
-
-<section id="anfrage" class="request-section">
-  <div class="wrap">
-
-    <div class="kicker">Projektanfrage</div>
-    <h2>UNVERBINDLICHE ANFRAGE</h2>
-
-    <p>
-      Teilen Sie uns die wichtigsten Angaben zu Ihrem Projekt mit.
-      Wir prüfen Ihre Anfrage und erstellen ein individuelles Angebot.
-    </p>
-
-    <div class="form-layout">
-
-      <form id="requestForm" class="panel">
-
-        <h3 id="formTitle">
-          Trockenbau & Spachteln
-        </h3>
-
-        <label for="serviceSelect">
-          Dienstleistung *
-        </label>
-        <select id="serviceSelect"></select>
-
-        <div class="two">
-
-          <div>
-            <label for="area">Fläche in m²</label>
-            <input type="number"
-                   id="area"
-                   min="0"
-                   step="0.5"
-                   placeholder="z. B. 50">
-          </div>
-
-          <div>
-            <label for="hours">
-              Geschätzte Arbeitsstunden
-            </label>
-            <input type="number"
-                   id="hours"
-                   min="0"
-                   step="0.5"
-                   placeholder="z. B. 8">
-          </div>
-
+<main id="inhalt">
+  <section class="intro" aria-labelledby="titel">
+    <div class="cover" aria-hidden="true"><img src="bilder/deckenprofile.jpg" alt="" width="1152" height="1536" fetchpriority="high"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Handwerk aus Herne</p>
+        <h1 id="titel">Trockenbau &amp;<br>Innenausbau<span>.</span></h1>
+        <p class="claim">Trennwände, abgehängte Decken und Spachtelarbeiten für Wohnungen und Gewerberäume in Herne und im Ruhrgebiet.</p>
+        <div class="btns">
+          <a class="cta" href="#anfrage"><svg class="ic"><use href="#mail"/></svg>Projekt anfragen</a>
+          <a class="cta subtle" href="#referenzen"><svg class="ic"><use href="#bilder"/></svg>Referenzen ansehen</a>
         </div>
-
-        <label>Gewünschte Arbeiten *</label>
-        <div class="checks" id="workChecks"></div>
-
-        <div id="qualityBox">
-          <label for="quality">
-            Oberflächenqualität
-          </label>
-
-          <select id="quality">
-            <option value="Noch unklar">
-              Noch unklar
-            </option>
-            <option value="Q1">
-              Q1 – Grundverspachtelung
-            </option>
-            <option value="Q2">
-              Q2 – Standardverspachtelung
-            </option>
-            <option value="Q3">
-              Q3 – Sonderverspachtelung
-            </option>
-            <option value="Q4">
-              Q4 – höchste Oberflächengüte
-            </option>
-          </select>
+      </div>
+      <div class="picture-switch" role="group" aria-label="Baustellenfotos">
+        <div class="serial" aria-live="polite"><b>01</b><i></i>02</div>
+        <button type="button" class="round" data-change="-1" aria-label="Vorheriges Baustellenfoto"><svg class="ic"><use href="#links"/></svg></button>
+        <button type="button" class="round" data-change="1" aria-label="Nächstes Baustellenfoto"><svg class="ic"><use href="#rechts"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <section id="leistungen" class="service-section" aria-label="Leistungen">
+    <div class="wrap">
+      <div class="trades">
+        <article>
+          <svg class="tool" viewBox="0 0 60 60" aria-hidden="true"><path d="M7 49V9h46v40H7ZM16 9v40M35 9v40M7 30h9m19-8h18M42 22v27"/><path class="accent" d="M16 9h19v40H16zm4 5v1m0 9v1m0 9v1m0 8v1m11-30v1m0 9v1m0 9v1m0 8v1"/></svg>
+          <div><h2>Trockenbauwände</h2><p>Trennwände, Vorsatzschalen und Beplankung mit Gipskarton.</p></div>
+        </article>
+        <article>
+          <svg class="tool" viewBox="0 0 60 60" aria-hidden="true"><path d="M4 13 32 4l24 7-28 10L4 13v5l24 9 28-11v-5M28 21v6M9 20v14m42-16v14M28 27v14M18 18l26-10"/><path class="accent" d="m4 38 24 9 28-11v6L28 53 4 44zm24 9v6M4 38l9-3m43 1-9-3"/></svg>
+          <div><h2>Abgehängte Decken</h2><p>Metallunterkonstruktionen und Deckenbekleidungen für den Innenausbau.</p></div>
+        </article>
+        <article>
+          <svg class="tool" viewBox="0 0 60 60" aria-hidden="true"><g transform="rotate(39 30 30)"><path d="M11 31h38v18H11zM11 31l12-6h14l12 6M11 44h38"/><path class="accent" d="M25 25V10a5 5 0 0 1 10 0v15zm5-15v1M12 49h36"/></g></svg>
+          <div><h2>Spachtelarbeiten</h2><p>Fugen, Übergänge und Flächen in den Qualitätsstufen Q1 bis Q4.</p></div>
+        </article>
+      </div>
+      <details class="other">
+        <summary>Weitere Leistungen rund ums Objekt <i aria-hidden="true"></i></summary>
+        <div class="options">
+          <a href="#anfrage" data-service="reinigung"><strong>Gebäudereinigung</strong>Unterhalts-, Grund-, Fenster- und Bauendreinigung.</a>
+          <a href="#anfrage" data-service="entruempelung"><strong>Entrümpelung</strong>Wohnungen, Keller und Garagen mit Abtransport und Entsorgung.</a>
+          <a href="#anfrage" data-service="hochdruck"><strong>Hochdruckreinigung</strong>Terrassen, Einfahrten und Pflasterflächen.</a>
+          <a href="#anfrage" data-service="garten"><strong>Gartenpflege</strong>Rasen mähen, Hecken schneiden und Laub entfernen.</a>
+          <a href="#anfrage" data-service="hausmeister"><strong>Hausmeisterhilfe</strong>Objektkontrollen und Pflege der Außenanlagen.</a>
+          <a href="#anfrage" data-service="montage"><strong>Montagehilfe</strong>Möbel montieren, abbauen und beim Küchenaufbau unterstützen.</a>
         </div>
-
-        <div id="extraFields"></div>
-
-        <div class="two">
-
+      </details>
+    </div>
+  </section>
+  <section class="portfolio pad" id="referenzen">
+    <div class="wrap">
+      <p class="eyebrow">Referenzen</p>
+      <h2>Auf unseren Baustellen<span>.</span></h2>
+      <div class="work-grid">
+        <article>
+          <button type="button" class="project" data-group="0" aria-label="Deckenunterkonstruktion, 2 Fotos ansehen">
+            <span class="shot"><img src="bilder/unterkonstruktion.jpg" width="1152" height="1536" loading="lazy" alt="Abgehängte Metallprofile in einem Raum mit hohen Fenstern"></span>
+            <span class="photo-n"><svg class="ic"><use href="#bilder"/></svg>2 Fotos</span><span class="zoom"><svg class="ic"><use href="#lupe"/></svg></span>
+          </button>
+          <h3>Deckenunterkonstruktion</h3>
+          <p>Wir haben das Profilraster unterhalb der vorhandenen Lüftung und Leitungen montiert. Die Aufnahmen zeigen die Decke vor der Beplankung.</p>
+        </article>
+        <article>
+          <button type="button" class="project" data-group="1" aria-label="Trockenbau im Dachgeschoss, 11 Fotos ansehen">
+            <span class="shot"><span class="crop" style="--w:2264;--h:1660;--x:68;--y:1036;--cw:328;--ch:439"><img src="bilder/trockenbau.jpg" loading="lazy" alt="Dachraum mit Holzwerkstoffplatten und einer verkleideten Schräge"></span></span>
+            <span class="photo-n"><svg class="ic"><use href="#bilder"/></svg>11 Fotos</span><span class="zoom"><svg class="ic"><use href="#lupe"/></svg></span>
+          </button>
+          <h3>Trockenbau im Dachgeschoss</h3>
+          <p>An Wand und Dachschräge haben wir offene Stellen mit Platten geschlossen, die Fugen armiert und die Übergänge verspachtelt.</p>
+        </article>
+        <article>
+          <button type="button" class="project" data-group="2" aria-label="Spachtelarbeiten im Innenbereich, 4 Fotos ansehen">
+            <span class="shot"><span class="crop" style="--w:1798;--h:1020;--x:488;--y:266;--cw:398;--ch:500"><img src="bilder/spachtelarbeiten.jpg" loading="lazy" alt="Handwerker mit Spachtel bei der Bearbeitung einer Wand"></span></span>
+            <span class="photo-n"><svg class="ic"><use href="#bilder"/></svg>4 Fotos</span><span class="zoom"><svg class="ic"><use href="#lupe"/></svg></span>
+          </button>
+          <h3>Spachtelarbeiten im Innenbereich</h3>
+          <p>Wir haben die Wand am Fenster geglättet und den Übergang am Türsturz verspachtelt. Die Fotos zeigen den Untergrund und die bearbeiteten Flächen.</p>
+        </article>
+      </div>
+      <noscript><p>Originale ansehen &nbsp; <a href="bilder/deckenprofile.jpg">Decke</a> · <a href="bilder/unterkonstruktion.jpg">Profile</a> · <a href="bilder/trockenbau.jpg">Dachgeschoss</a> · <a href="bilder/spachtelarbeiten.jpg">Spachteln</a></p></noscript>
+    </div>
+  </section>
+  <section id="betrieb" class="about pad">
+    <div class="wrap about-grid">
+      <div>
+        <p class="eyebrow">Über uns</p>
+        <h2>Ihr Team aus Herne<span>.</span></h2>
+        <p>Wir sind Alexandru Gafon und Omer Tafili, die Gesellschafter von G&amp;T Sauberstark. Unser Schwerpunkt ist der Trockenbau in Herne und im Ruhrgebiet.</p>
+        <p>Wir übernehmen einzelne Räume ebenso wie Arbeiten als Nachunternehmer. Bei gewerblichen Projekten stimmen wir die Ausführung direkt mit Ihrer Bauleitung ab.</p>
+        <a class="inline-tel" href="tel:+4917664951829"><svg class="ic"><use href="#telefon"/></svg>0176 64951829</a>
+      </div>
+      <div class="process">
+        <h3>So läuft Ihr Projekt ab</h3>
+        <ol>
+          <li><b>Vorhaben beschreiben</b>Teilen Sie uns Ort, Umfang und Wunschtermin mit. Fotos oder Pläne können Sie Ihrer E-Mail beifügen.</li>
+          <li><b>Details und Angebot klären</b>Wir besprechen die Maße, das Material und die gewünschte Oberfläche. Bei Bedarf vereinbaren wir einen Termin vor Ort.</li>
+          <li><b>Ausführen und übergeben</b>Nach Freigabe stimmen wir den Ablauf ab, führen die Arbeiten aus und gehen das Ergebnis mit Ihnen durch.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <section id="anfrage" aria-labelledby="anfrageTitel">
+  <div class="wrap">
+    <p class="eyebrow">Kostenlos &amp; unverbindlich</p>
+    <h2 id="anfrageTitel">Projekt anfragen</h2>
+    <noscript>
+      <p>Schreiben Sie uns für ein Angebot an <a href="mailto:Hochdruckreinigung44@gmail.com">Hochdruckreinigung44@gmail.com</a> oder rufen Sie uns unter <a href="tel:+4917664951829">0176 64951829</a> an.</p>
+    </noscript>
+    <form id="requestForm" novalidate hidden>
+      <div class="rq-fields">
+        <p class="rq-note">Wählen Sie die gewünschten Arbeiten aus. Felder mit * sind Pflichtfelder.</p>
+        <label for="serviceSelect">Leistung *</label>
+        <select id="serviceSelect" required></select>
+        <fieldset>
+          <legend>Gewünschte Arbeiten *</legend>
+          <div id="workChecks"></div>
+          <p class="rq-error" id="worksError" hidden></p>
+        </fieldset>
+        <div class="rq-row">
           <div>
             <label for="city">Projektort</label>
-            <input type="text"
-                   id="city"
-                   maxlength="100"
-                   placeholder="z. B. Herne">
+            <input id="city" type="text" maxlength="100" placeholder="z. B. Herne">
           </div>
-
           <div>
-            <label for="date">
-              Gewünschter Termin
-            </label>
-            <input type="date" id="date">
+            <label for="date">Wunschtermin</label>
+            <input id="date" type="date">
+            <p class="rq-error" id="dateError" hidden></p>
           </div>
-
         </div>
-
-        <label for="message">
-          Weitere Informationen
-        </label>
-        <textarea id="message"
-                  maxlength="1500"
-                  placeholder="Beschreiben Sie Ihr Projekt..."></textarea>
-
-        <div class="two">
-
+        <details id="rq-details">
+          <summary>Weitere Projektdetails <span>(optional)</span></summary>
+          <div class="rq-row">
+            <div>
+              <label for="area">Fläche in m²</label>
+              <input id="area" type="text" inputmode="decimal" maxlength="12" placeholder="z. B. 50">
+              <p class="rq-error" id="areaError" hidden></p>
+            </div>
+            <div>
+              <label for="hours">Geschätzte Arbeitsstunden</label>
+              <input id="hours" type="text" inputmode="decimal" maxlength="12" placeholder="z. B. 8">
+              <p class="rq-error" id="hoursError" hidden></p>
+            </div>
+          </div>
+          <div id="extraFields" class="rq-row"></div>
+        </details>
+        <label for="message">Ihre Nachricht</label>
+        <textarea id="message" rows="3" maxlength="1500" placeholder="Was sollen wir bei Ihrem Projekt beachten?"></textarea>
+        <div class="rq-row">
           <div>
-            <label for="customerName">
-              Ihr Name *
-            </label>
-            <input type="text"
-                   id="customerName"
-                   maxlength="100"
-                   required
-                   placeholder="Vor- und Nachname">
+            <label for="customerName">Ihr Name *</label>
+            <input id="customerName" type="text" maxlength="100" autocomplete="name" required>
+            <p class="rq-error" id="customerNameError" hidden></p>
           </div>
-
           <div>
-            <label for="customerContact">
-              Telefon oder E-Mail *
-            </label>
-            <input type="text"
-                   id="customerContact"
-                   maxlength="150"
-                   required
-                   placeholder="Ihre Kontaktdaten">
+            <label for="customerContact">Telefon oder E-Mail *</label>
+            <input id="customerContact" type="text" maxlength="150" autocapitalize="off" spellcheck="false" required>
+            <p class="rq-error" id="customerContactError" hidden></p>
           </div>
-
         </div>
-
-      </form>
-
-      <aside class="panel summary">
-
-        <h3>Ihre Anfrage im Überblick</h3>
-
-        <div class="summary-row">
-          <span>Dienstleistung</span>
-          <strong id="sumService"></strong>
-        </div>
-
-        <div class="summary-row">
-          <span>Fläche</span>
-          <strong id="sumArea"></strong>
-        </div>
-
-        <div class="summary-row">
-          <span>Arbeitsstunden</span>
-          <strong id="sumHours"></strong>
-        </div>
-
-        <div class="summary-row">
-          <span>Gewünschte Arbeiten</span>
-          <strong id="sumWorks"></strong>
-        </div>
-
-        <div class="summary-row" id="qualityRow">
-          <span>Oberflächenqualität</span>
-          <strong id="sumQuality"></strong>
-        </div>
-
-        <div class="summary-row">
-          <span>Weitere Angaben</span>
-          <strong id="sumExtras"></strong>
-        </div>
-
-        <div class="summary-row">
-          <span>Projektort</span>
-          <strong id="sumCity"></strong>
-        </div>
-
-        <div class="summary-row">
-          <span>Wunschtermin</span>
-          <strong id="sumDate"></strong>
-        </div>
-
-        <button class="btn"
-                type="submit"
-                form="requestForm">
-          Anfrage per E-Mail vorbereiten
+      </div>
+      <aside class="rq-summary" aria-labelledby="rq-heading">
+        <h3 id="rq-heading">Ihre Anfrage</h3>
+        <dl id="rq-overview"></dl>
+        <button class="rq-submit" type="submit">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+          E-Mail vorbereiten
         </button>
-
-        <p>
-          Unverbindlich und kostenlos.
-          Ihr E-Mail-Programm wird geöffnet.
-          Sie versenden die Anfrage anschließend selbst.
-        </p>
-
+        <button class="rq-copy" type="button" id="rq-copy">Anfragetext kopieren</button>
+        <p class="rq-feedback" id="rq-status" role="status"></p>
+        <div id="rq-manual" hidden>
+          <label for="rq-text">Anfragetext zum Kopieren</label>
+          <textarea id="rq-text" rows="6" readonly></textarea>
+          <p>Empfänger <a href="mailto:Hochdruckreinigung44@gmail.com">Hochdruckreinigung44@gmail.com</a></p>
+        </div>
+        <p class="rq-explain">Das Formular öffnet einen E-Mail-Entwurf. Wir erhalten Ihre Anfrage erst, wenn Sie die E-Mail selbst absenden.</p>
+        <a href="datenschutz.html" class="rq-privacy" rel="noopener" target="_blank">Datenschutzhinweise</a>
       </aside>
-
-    </div>
+    </form>
   </div>
 </section>
 
-<section class="contact" id="kontakt">
-
-  <h2>G&T SAUBERSTARK GbR</h2>
-
-  <p>Herne und Umgebung</p>
-
-  <a href="tel:+4917664951829">
-    0176 64951829
-  </a>
-
-  <a href="mailto:Hochdruckreinigung44@gmail.com">
-    Hochdruckreinigung44@gmail.com
-  </a>
-
-</section>
 
 </main>
-
-<footer>
-  <p>
-    © <span id="year"></span>
-    G&T Sauberstark GbR
-  </p>
-
-  <a href="impressum.html">Impressum</a>
-  <a href="datenschutz.html">Datenschutz</a>
+<footer id="kontakt">
+  <div class="wrap">
+    <div class="footer-main">
+      <a class="brand" href="#start"><img loading="lazy" src="logo-header.png" width="2172" height="724" alt="G&amp;T Sauberstark Startseite"></a>
+      <div><h2>Kontakt</h2>
+        <a href="tel:+4917664951829"><svg class="ic"><use href="#telefon"/></svg>0176 64951829</a>
+        <a href="mailto:hochdruckreinigung44@gmail.com"><svg class="ic"><use href="#mail"/></svg>hochdruckreinigung44@gmail.com</a>
+      </div>
+      <div><h2>Firmensitz</h2><address>G&amp;T Sauberstark GbR<br>Wittenbergstraße 18<br>44651 Herne</address></div>
+    </div>
+    <div class="footer-end"><span>© G&amp;T Sauberstark GbR</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
+  </div>
 </footer>
-
-<script>
-"use strict";
-
-const services = {
-  trockenbau:{
-    name:"Trockenbau & Spachteln",
-    quality:true,
-    works:[
-      "Trockenbauwand",
-      "Beplankung",
-      "Spachtelarbeiten",
-      "Schleifarbeiten",
-      "Deckenbekleidung"
-    ],
-    extras:[
-      {
-        label:"Wandart",
-        options:[
-          "Noch unklar",
-          "Nichttragende Trennwand",
-          "Vorsatzschale",
-          "Decke",
-          "Bestehende Wand"
-        ]
-      }
-    ]
-  },
-
-  reinigung:{
-    name:"Gebäudereinigung",
-    works:[
-      "Unterhaltsreinigung",
-      "Grundreinigung",
-      "Fensterreinigung",
-      "Bauendreinigung",
-      "Treppenhausreinigung"
-    ],
-    extras:[
-      {
-        label:"Reinigungshäufigkeit",
-        options:[
-          "Einmalig",
-          "Wöchentlich",
-          "Alle zwei Wochen",
-          "Monatlich",
-          "Nach Absprache"
-        ]
-      }
-    ]
-  },
-
-  entruempelung:{
-    name:"Entrümpelung",
-    works:[
-      "Wohnung",
-      "Keller",
-      "Garage",
-      "Dachboden",
-      "Abtransport",
-      "Entsorgung"
-    ],
-    extras:[
-      {
-        label:"Etage",
-        options:[
-          "Erdgeschoss",
-          "1. Etage",
-          "2. Etage",
-          "3. Etage",
-          "4. Etage oder höher"
-        ]
-      },
-      {
-        label:"Aufzug vorhanden?",
-        options:[
-          "Noch unklar",
-          "Ja",
-          "Nein"
-        ]
-      }
-    ]
-  },
-
-  hochdruck:{
-    name:"Hochdruckreinigung",
-    works:[
-      "Terrasse",
-      "Einfahrt",
-      "Pflaster",
-      "Hof",
-      "Andere Außenfläche"
-    ],
-    extras:[
-      {
-        label:"Untergrund",
-        options:[
-          "Pflastersteine",
-          "Beton",
-          "Naturstein",
-          "Fliesen",
-          "Noch unklar"
-        ]
-      },
-      {
-        label:"Verschmutzung",
-        options:[
-          "Leicht",
-          "Mittel",
-          "Stark",
-          "Noch unklar"
-        ]
-      }
-    ]
-  },
-
-  garten:{
-    name:"Gartenpflege",
-    works:[
-      "Rasenmähen",
-      "Heckenschnitt",
-      "Unkrautentfernung",
-      "Laub entfernen",
-      "Allgemeine Gartenpflege"
-    ],
-    extras:[
-      {
-        label:"Pflegeintervall",
-        options:[
-          "Einmalig",
-          "Wöchentlich",
-          "Monatlich",
-          "Nach Absprache"
-        ]
-      }
-    ]
-  },
-
-  hausmeister:{
-    name:"Hausmeisterhilfe",
-    works:[
-      "Objektkontrolle",
-      "Außenanlagenpflege",
-      "Treppenhausbetreuung",
-      "Kleine Hilfsarbeiten",
-      "Regelmäßige Betreuung"
-    ],
-    extras:[
-      {
-        label:"Objektart",
-        options:[
-          "Wohnhaus",
-          "Mehrfamilienhaus",
-          "Gewerbeobjekt",
-          "Sonstiges"
-        ]
-      },
-      {
-        label:"Betreuung",
-        options:[
-          "Einmalig",
-          "Wöchentlich",
-          "Monatlich",
-          "Nach Absprache"
-        ]
-      }
-    ]
-  },
-
-  montage:{
-    name:"Montagehilfe",
-    works:[
-      "Möbelmontage",
-      "Küchenmontagehilfe",
-      "Demontage",
-      "Allgemeine Montagehilfe"
-    ],
-    extras:[
-      {
-        label:"Etage",
-        options:[
-          "Erdgeschoss",
-          "1.–2. Etage",
-          "3. Etage oder höher",
-          "Noch unklar"
-        ]
-      }
-    ]
-  }
-};
-
-const form =
-  document.getElementById("requestForm");
-
-const serviceSelect =
-  document.getElementById("serviceSelect");
-
-const workChecks =
-  document.getElementById("workChecks");
-
-const extraFields =
-  document.getElementById("extraFields");
-
-const qualityBox =
-  document.getElementById("qualityBox");
-
-const quality =
-  document.getElementById("quality");
-
-function setText(id,text){
-  document.getElementById(id).textContent=text;
-}
-
-Object.entries(services).forEach(([key,service])=>{
-  const option=document.createElement("option");
-  option.value=key;
-  option.textContent=service.name;
-  serviceSelect.append(option);
-});
-
-function getWorks(){
-  return [
-    ...workChecks.querySelectorAll("input:checked")
-  ].map(input=>input.value);
-}
-
-function getExtras(){
-  return [
-    ...extraFields.querySelectorAll("select")
-  ].map(select=>({
-    label:select.dataset.label,
-    value:select.value
-  }));
-}
-
-function selectService(key,scroll=false){
-
-  if(!services[key])return;
-
-  const service=services[key];
-
-  serviceSelect.value=key;
-
-  setText("formTitle",service.name);
-
-  qualityBox.hidden=!service.quality;
-
-  workChecks.replaceChildren();
-  extraFields.replaceChildren();
-
-  service.works.forEach((work,index)=>{
-
-    const label=document.createElement("label");
-    label.className="check";
-
-    const checkbox=document.createElement("input");
-    checkbox.type="checkbox";
-    checkbox.value=work;
-    checkbox.checked=index===0;
-
-    const span=document.createElement("span");
-    span.textContent=work;
-
-    label.append(checkbox,span);
-    workChecks.append(label);
-  });
-
-  (service.extras||[]).forEach((extra,index)=>{
-
-    const label=document.createElement("label");
-    const select=document.createElement("select");
-
-    const id="extra_"+index;
-
-    label.htmlFor=id;
-    label.textContent=extra.label;
-
-    select.id=id;
-    select.dataset.label=extra.label;
-
-    extra.options.forEach(value=>{
-      const option=document.createElement("option");
-      option.value=value;
-      option.textContent=value;
-      select.append(option);
-    });
-
-    extraFields.append(label,select);
-  });
-
-  document.querySelectorAll(".service").forEach(card=>{
-    card.setAttribute(
-      "aria-pressed",
-      String(card.dataset.service===key)
-    );
-  });
-
-  updateSummary();
-
-  if(scroll){
-    document.getElementById("anfrage").scrollIntoView({
-      behavior:"smooth",
-      block:"start"
-    });
-  }
-}
-
-function updateSummary(){
-
-  const service=services[serviceSelect.value];
-
-  const area=document.getElementById("area").value;
-  const hours=document.getElementById("hours").value;
-  const city=document.getElementById("city").value;
-  const date=document.getElementById("date").value;
-
-  setText("sumService",service.name);
-  setText("sumArea",area?area+" m²":"Noch offen");
-  setText("sumHours",hours?hours+" Stunden":"Noch offen");
-  setText("sumWorks",getWorks().join(", ")||"Keine Auswahl");
-
-  setText("sumQuality",quality.value);
-  document.getElementById("qualityRow").hidden=
-    !service.quality;
-
-  setText(
-    "sumExtras",
-    getExtras()
-      .map(item=>item.label+": "+item.value)
-      .join(" · ")||"Keine Angaben"
-  );
-
-  setText("sumCity",city||"Noch offen");
-  setText("sumDate",date||"Noch offen");
-}
-
-document.querySelectorAll(".service").forEach(card=>{
-  card.addEventListener("click",()=>{
-    selectService(card.dataset.service,true);
-  });
-});
-
-serviceSelect.addEventListener("change",()=>{
-  selectService(serviceSelect.value);
-});
-
-form.addEventListener("input",updateSummary);
-form.addEventListener("change",updateSummary);
-
-form.addEventListener("submit",event=>{
-
-  event.preventDefault();
-
-  if(!form.reportValidity())return;
-
-  if(!getWorks().length){
-    alert("Bitte wählen Sie mindestens eine Arbeit.");
-    return;
-  }
-
-  const service=services[serviceSelect.value];
-
-  const val=id=>
-    document.getElementById(id).value.trim()||
-    "Nicht angegeben";
-
-  const details=[
-    "Guten Tag,",
-    "",
-    "ich möchte ein unverbindliches Angebot anfragen.",
-    "",
-    "Dienstleistung: "+service.name,
-    "Fläche: "+(val("area")==="Nicht angegeben"
-      ?"Nicht angegeben":val("area")+" m²"),
-    "Arbeitsstunden: "+val("hours"),
-    "Arbeiten: "+getWorks().join(", "),
-    ...(service.quality
-      ?["Oberflächenqualität: "+quality.value]
-      :[]),
-    ...getExtras().map(item=>
-      item.label+": "+item.value
-    ),
-    "Projektort: "+val("city"),
-    "Wunschtermin: "+val("date"),
-    "Weitere Informationen: "+val("message"),
-    "",
-    "Name: "+val("customerName"),
-    "Kontakt: "+val("customerContact"),
-    "",
-    "Mit freundlichen Grüßen",
-    val("customerName")
-  ];
-
-  const subject=
-    "Projektanfrage – "+service.name+" | G&T Sauberstark";
-
-  const link=
-    "mailto:Hochdruckreinigung44@gmail.com"+
-    "?subject="+encodeURIComponent(subject)+
-    "&body="+encodeURIComponent(details.join("\n"));
-
-  window.location.href=link;
-});
-
-document.getElementById("year").textContent=
-  new Date().getFullYear();
-
-selectService("trockenbau");
-</script>
-
+<dialog id="gallery" aria-labelledby="g-title" aria-describedby="g-caption">
+  <div class="g-top"><h2 id="g-title"></h2><button class="round" type="button" aria-label="Galerie schließen" autofocus><svg class="ic"><use href="#zu"/></svg></button></div>
+  <div class="g-pic" id="picture"></div>
+  <div class="g-bottom">
+    <div class="g-label" aria-live="polite"><b id="g-count"></b><span id="g-caption"></span></div>
+    <div class="g-buttons"><button class="round" type="button" aria-label="Vorheriges Foto" data-step="-1"><svg class="ic"><use href="#links"/></svg></button>
+    <button class="round" type="button" aria-label="Nächstes Foto" data-step="1"><svg class="ic"><use href="#rechts"/></svg></button></div>
+  </div>
+  <a id="sheet" href="#" target="_blank" rel="noopener">Original ansehen</a>
+</dialog>
 </body>
 </html>
