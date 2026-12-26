@@ -7,8 +7,8 @@
 <title>Datenschutz | G&amp;T Sauberstark GbR</title>
 <meta name="description" content="Datenschutzerklärung der G&amp;T Sauberstark GbR in Herne.">
 <link rel="icon" href="assets/gt.svg">
-<link rel="stylesheet" href="assets/seite.css?v=2">
-<script src="assets/hinweis.js" defer></script>
+<link rel="stylesheet" href="assets/seite.css?v=4">
+<script src="assets/hinweis.js?v=4" defer></script>
 <link rel="canonical" href="https://gtsauberstarkgbr.com/datenschutz.html">
 </head>
 <body>
@@ -27,11 +27,11 @@
     <div class="cookie-text">
       <strong id="cookie-titel">Cookie-Hinweis</strong>
       <span>Wir setzen keine eigenen Cookies ein und nutzen kein Tracking.</span>
-      <a href="datenschutz.html#cookies">Mehr zum Datenschutz</a>
     </div>
-    <button type="button" aria-label="Cookie-Hinweis schließen" title="Hinweis schließen" hidden>
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5 15.5 15.5M15.5 4.5 4.5 15.5"/></svg>
-    </button>
+    <div class="cookie-aktionen">
+      <a href="datenschutz.html#cookies">Datenschutz</a>
+      <button type="button" aria-label="Cookie-Hinweis schließen" hidden>Schließen</button>
+    </div>
   </div>
 </aside>
 <main class="legal" tabindex="-1">
@@ -349,8 +349,7 @@ Bilder, Schriften und Skripte laden wir von der eigenen Website.</p>
 <p>Das Schließen des Cookie-Hinweises blendet ihn nur auf der aktuell
 geöffneten Seite aus. Wir speichern diese Aktion weder in einem Cookie
 noch im Browserspeicher. Deshalb erscheint der Hinweis bei einem neuen
-Seitenaufruf wieder. Sie können alle Funktionen auch nutzen, ohne den
-Hinweis zu schließen.</p>
+Seitenaufruf wieder. Über „Cookie-Hinweis“ am Seitenende können Sie ihn erneut öffnen. Sie können alle Funktionen auch nutzen, ohne den Hinweis zu schließen.</p>
 
 <p>Die Verarbeitung technischer Verbindungsdaten durch unseren Hostinganbieter
 GitHub Pages beschreiben wir in <a href="#hosting">Abschnitt 2</a>.
@@ -572,6 +571,7 @@ Stand Dezember 2026
 <footer><div class="wrap footer-end">
   <span>© G&amp;T Sauberstark GbR</span>
   <a href="index.html">Startseite</a>
+  <button type="button" id="hinweis-zeigen" aria-controls="cookie-hinweis" hidden>Cookie-Hinweis</button>
   <a href="impressum.html">Impressum</a>
   <a href="datenschutz.html">Datenschutz</a>
 </div></footer>

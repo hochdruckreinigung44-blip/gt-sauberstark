@@ -15,8 +15,8 @@
   <meta property="og:image" content="https://gtsauberstarkgbr.com/logo-header.png">
   <link rel="icon" href="assets/gt.svg">
   <link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/seite.css?v=2">
-  <script src="assets/hinweis.js" defer></script>
+  <link rel="stylesheet" href="assets/seite.css?v=4">
+  <script src="assets/hinweis.js?v=4" defer></script>
   <link rel="stylesheet" href="assets/anfrage.css">
   <script type="application/ld+json">
   {
@@ -33,7 +33,7 @@
     "description":"Trockenbau, Innenausbau und Spachtelarbeiten in Herne und im Ruhrgebiet."
   }
   </script>
-  <script src="assets/seite.js?v=3" defer></script>
+  <script src="assets/seite.js?v=4" defer></script>
   <script src="assets/anfrage.js" defer></script>
 </head>
 <body id="start">
@@ -70,11 +70,11 @@
     <div class="cookie-text">
       <strong id="cookie-titel">Cookie-Hinweis</strong>
       <span>Wir setzen keine eigenen Cookies ein und nutzen kein Tracking.</span>
-      <a href="datenschutz.html#cookies">Mehr zum Datenschutz</a>
     </div>
-    <button type="button" aria-label="Cookie-Hinweis schließen" title="Hinweis schließen" hidden>
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5 15.5 15.5M15.5 4.5 4.5 15.5"/></svg>
-    </button>
+    <div class="cookie-aktionen">
+      <a href="datenschutz.html#cookies">Datenschutz</a>
+      <button type="button" aria-label="Cookie-Hinweis schließen" hidden>Schließen</button>
+    </div>
   </div>
 </aside>
 <main id="inhalt" tabindex="-1">
@@ -270,7 +270,12 @@
       </div>
       <div><h2>Firmensitz</h2><address>G&amp;T Sauberstark GbR<br>Wittenbergstraße 18<br>44651 Herne</address></div>
     </div>
-    <div class="footer-end"><span>© G&amp;T Sauberstark GbR</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
+    <div class="footer-end">
+      <span>© G&amp;T Sauberstark GbR</span>
+      <button type="button" id="hinweis-zeigen" aria-controls="cookie-hinweis" hidden>Cookie-Hinweis</button>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </div>
   </div>
 </footer>
 <dialog id="gallery" aria-labelledby="g-title" aria-describedby="g-caption">
