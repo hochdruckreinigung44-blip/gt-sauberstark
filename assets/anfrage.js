@@ -191,7 +191,18 @@ const services = {
 const form = document.getElementById("requestForm");
 const field = id => form.querySelector("#" + id);
 const value = id => field(id).value.trim();
-const recipient = "Hochdruckreinigung44@gmail.com";
+const recipient = "hochdruckreinigung44@gmail.com";
+// The direct option is enabled only after a verified Apps Script deployment.
+const endpoint = form.dataset.endpoint || "";
+const direct = /^https:\/\/script\.google\.com\/macros\/s\/[a-zA-Z0-9_-]+\/exec$/.test(endpoint)
+  && typeof window.crypto?.randomUUID === "function";
+const started = performance.now();
+let sending = false;
+let currentRequest;
+if (direct) {
+  field("submit-label").textContent = "Anfrage senden";
+  field("rq-explain").textContent = "Mit „Anfrage senden“ übermitteln Sie Ihre Angaben über Google Apps Script an G&T Sauberstark. Alternativ können Sie den Text kopieren und selbst per E-Mail oder WhatsApp schicken.";
+}
 const select = field("serviceSelect");
 const number = new Intl.NumberFormat("de-DE", {maximumFractionDigits: 2});
 const drafts = new Map();
@@ -280,6 +291,11 @@ function projectInfo() {
 
 function refresh() {
   ++revision;
+  if (!sending) {
+    form.querySelector(".rq-submit").disabled = false;
+    field("submit-label").textContent = direct ? "Anfrage senden" : "E-Mail vorbereiten";
+  }
+  field("rq-status").removeAttribute("data-result");
   field("rq-status").textContent = "";
   field("rq-manual").hidden = true;
   field("rq-text").value = "";
@@ -305,7 +321,7 @@ function dateToday() {
 function contactValid(str) {
   const digits = str.replace(/\D/g, "");
   const phone = /^\+?[\d\s().\/-]+$/.test(str) && digits.length >= 5 && digits.length <= 16;
-  const email = /^[^\s@<>]+@[^\s@<>.]+(?:\.[^\s@<>.]+)+$/.test(str);
+  const email = /^[^\s@<>,;]+@[^\s@<>.,;]+(?:\.[^\s@<>.,;]+)+$/.test(str);
   return phone || email;
 }
 
@@ -375,9 +391,70 @@ function manual(text, info) {
   box.select();
 }
 
+async function submitDirect() {
+  const payload = {
+    name:value("customerName"), contact:value("customerContact"),
+    service:services[active].name,
+    summary:projectInfo().map(([label, text]) => label + ": " + text).join("\n"),
+    message:value("message")
+  };
+  const draft = JSON.stringify(payload);
+  if (currentRequest?.draft !== draft) {
+    currentRequest = {draft, id:crypto.randomUUID(), sent:false};
+  }
+  const status = field("rq-status");
+  const button = form.querySelector(".rq-submit");
+  const label = field("submit-label");
+  if (currentRequest.sent) {
+    status.textContent = "Diese Anfrage wurde bereits verschickt.";
+    return;
+  }
+  const request = currentRequest;
+  const stamp = revision;
+  sending = true;
+  button.disabled = true;
+  field("rq-copy").disabled = true;
+  label.textContent = "Wird gesendet …";
+  status.textContent = "";
+  field("rq-manual").hidden = true;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 25000);
+  let result;
+  try {
+    const response = await fetch(endpoint, {
+      method:"POST", credentials:"omit", redirect:"follow",
+      referrerPolicy:"no-referrer", signal:controller.signal,
+      headers:{"Content-Type":"text/plain;charset=UTF-8"},
+      body:JSON.stringify({...payload, id:request.id, website:value("website"),
+        elapsed:Math.floor(performance.now()-started)})
+    });
+    if (response.ok) result = await response.json();
+  } catch {
+    // Network failures can occur even after the mail service accepts a message.
+  } finally {
+    clearTimeout(timeout);
+    sending = false;
+    field("rq-copy").disabled = false;
+  }
+  request.sent = result?.ok === true && result.id === request.id;
+  const same = stamp === revision;
+  label.textContent = request.sent && same ? "Anfrage gesendet" : "Anfrage senden";
+  button.disabled = request.sent && same;
+  if (request.sent) {
+    status.dataset.result = "sent";
+    status.textContent = same ? "Vielen Dank! Ihre Anfrage wurde versendet. Wir melden uns bei Ihnen." :
+      "Ihre ursprüngliche Anfrage wurde versendet. Die neueren Änderungen sind noch offen.";
+  } else {
+    const failed = result?.ok === false && ["invalid","limited","busy","conflict"].includes(result.error);
+    status.textContent = (failed ? "Versand zurzeit nicht möglich." : "Der Versand konnte nicht bestätigt werden.") +
+      " Bitte rufen Sie uns an oder kopieren Sie den Text und senden Sie ihn per E-Mail an " + recipient + ".";
+  }
+}
+
 form.addEventListener("submit", event => {
   event.preventDefault();
-  if (!validate()) return;
+  if (sending || !validate()) return;
+  if (direct) return submitDirect();
   const {body, href} = mailDraft();
   if (href.length > 1800) {
     manual(body, "Der Text ist zu lang für einen E-Mail-Link. Bitte kopieren Sie ihn vollständig in eine neue E-Mail.");
@@ -396,7 +473,7 @@ field("rq-copy").addEventListener("click", async () => {
     await navigator.clipboard.writeText(body);
     if (stamp !== revision) return;
     field("rq-manual").hidden = true;
-    field("rq-status").textContent = "Anfragetext kopiert. Bitte in eine E-Mail an " + recipient + " einfügen und absenden.";
+    field("rq-status").textContent = "Text kopiert. In WhatsApp oder eine E-Mail an " + recipient + " einfügen und absenden.";
   } catch {
     if (stamp === revision) manual(body, "Bitte kopieren Sie den markierten Text in Ihre E-Mail.");
   }
@@ -404,7 +481,16 @@ field("rq-copy").addEventListener("click", async () => {
 
 for (const [key, service] of Object.entries(services)) select.add(new Option(service.name,key));
 document.querySelectorAll('a[href="#anfrage"][data-service]').forEach(link => {
-  link.addEventListener("click", () => selectService(link.dataset.service));
+  link.addEventListener("click", () => {
+    selectService(link.dataset.service);
+    if (!link.dataset.work) return;
+    const box = Array.from(field("workChecks").querySelectorAll("input"))
+      .find(input => input.value === link.dataset.work);
+    if (box) {
+      box.checked = true;
+      refresh();
+    }
+  });
 });
 select.addEventListener("change", () => selectService(select.value));
 form.addEventListener("input", event => {

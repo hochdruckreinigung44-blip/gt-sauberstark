@@ -133,3 +133,10 @@
   #anfrage #rq-details summary {font-size:.95rem}
   #anfrage .rq-summary {padding:1.25rem}
 }
+#anfrage .form-check{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+#anfrage .rq-summary button:disabled{opacity:.68;cursor:default}
+#anfrage .rq-summary .rq-chat,#anfrage .rq-summary .rq-privacy{display:inline-block;padding-block:.65rem;font-weight:650}
+#anfrage .rq-summary .rq-sep{color:#9baeb7;margin-inline:.25rem}
+#anfrage .rq-summary .rq-chat:hover,#anfrage .rq-summary .rq-privacy:hover{color:#ffb75d}
+#anfrage .rq-summary .rq-feedback[data-result="sent"]{color:#a7f4cb}
+@media(max-height:900px){#anfrage .rq-summary{position:static}}

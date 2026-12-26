@@ -237,3 +237,40 @@ main[tabindex="-1"]:focus{outline:none}
  .cookie-text,.cookie-aktionen{font-size:.88rem}
  .cookie-text strong{font-size:.94rem;margin-bottom:0}
 }
+
+/* Kontakt, Leistungen und Antworten */
+.chat-link,.trade-link,.quick-contact a{display:inline-flex;align-items:center;min-height:44px;font-weight:750;gap:.62rem;text-decoration-thickness:1px;text-underline-offset:.26em}
+.chat-link{margin-top:1rem;text-decoration:none}
+.chat-link .ic{color:var(--orange)}
+.chat-link:hover{color:#ffb75d}
+.trade-link,.answers a{color:#924200;font-weight:750}
+.trade-link{margin-top:.4rem;font-size:.96rem}
+.trade-link:hover,.answers a:hover,.quick-contact a:hover{color:#5d2900;text-decoration-thickness:2px}
+.faq-grid{display:grid;grid-template-columns: .82fr 1.18fr;align-items:start;gap:8%}
+.answers details{border-top:1px solid var(--line)}
+.answers details:last-child{border-bottom:1px solid var(--line)}
+.answers summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;font-weight:750;cursor:pointer;font-size:clamp(1.05rem,1.3vw,1.2rem);line-height:1.45;list-style:none;padding-block:1.4rem}
+.answers summary::-webkit-details-marker{display:none}
+.answers summary:after{content:"+";font-size:1.6rem;line-height:1;color:#a34800}
+.answers details[open] summary:after{content:"−"}
+.answers p{max-width:62ch;padding:0 1.8rem 1.5rem 0;color:#394b54;line-height:1.7}
+.quick-contact{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem 1.8rem;padding:0 0 1.5rem;margin:-.6rem 0 2rem;border-bottom:1px solid #c9d0d1}
+.quick-contact a{min-width:0;font-size:1rem;overflow-wrap:anywhere}
+.quick-contact .ic{color:#984400}
+.footer-main .maps{margin-top:1.1rem;text-decoration:underline}
+.footer-end{flex-wrap:wrap}
+@media(min-width:921px) and (max-width:1080px){#nav{gap:1.1rem}.top-inner{gap:1.1rem}}
+@media(max-width:920px){.faq-grid{grid-template-columns:1fr;gap:2.2rem}.answers p{max-width:none}}
+@media(max-width:730px){.hero-inner{padding-block:3.2rem 6.25rem}.chat-link{margin-top:.7rem}.btns{flex-wrap:wrap}}
+@media(max-width:560px){
+ .hero-inner{min-height:0;padding-block:2.65rem 5.85rem}
+ .btns{margin-top:1.35rem}
+ .chat-link{width:100%;justify-content:center}
+ .quick-contact{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+ .quick-contact a{font-size:.96rem}
+ .faq,.about,.portfolio{padding-block:3.25rem}
+ .answers summary{padding-block:1.15rem}
+ .trades h2,.work-grid h3{overflow-wrap:anywhere}
+ .footer-main{gap:1.6rem}
+}
+@media(max-width:365px){.brand{width:140px}.trades article{gap:.65rem}.tool{width:2.2rem}.trades h2{font-size:1.1rem}.legal h1{font-size:1.85rem}}
