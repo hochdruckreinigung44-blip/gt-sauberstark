@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Impressum | G&amp;T Sauberstark</title>
 <link rel="icon" href="assets/gt.svg">
-<link rel="stylesheet" href="assets/seite.css">
+<link rel="stylesheet" href="assets/seite.css?v=2">
+<script src="assets/hinweis.js" defer></script>
 <link rel="canonical" href="https://gtsauberstarkgbr.com/impressum.html">
 </head>
 <body>
@@ -15,7 +16,23 @@
     <a href="index.html">Zur Startseite</a>
   </div>
 </header>
-<main class="legal">
+<aside id="cookie-hinweis" aria-labelledby="cookie-titel">
+  <div class="wrap cookie-zeile">
+    <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21.7 12.5a9.7 9.7 0 1 1-10.2-10.2 4.7 4.7 0 0 0 5.2 5.1 4.7 4.7 0 0 0 5 5.1z"/>
+      <path d="M8 9h.1m3.9 4h.1M8 16h.1m7.9 1h.1" stroke-width="2.6"/>
+    </svg>
+    <div class="cookie-text">
+      <strong id="cookie-titel">Cookie-Hinweis</strong>
+      <span>Wir setzen keine eigenen Cookies ein und nutzen kein Tracking.</span>
+      <a href="datenschutz.html#cookies">Mehr zum Datenschutz</a>
+    </div>
+    <button type="button" aria-label="Cookie-Hinweis schließen" title="Hinweis schließen" hidden>
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5 15.5 15.5M15.5 4.5 4.5 15.5"/></svg>
+    </button>
+  </div>
+</aside>
+<main class="legal" tabindex="-1">
   <h1>Impressum<span>.</span></h1>
 <p>Angaben gemäß § 5 DDG</p>
 
