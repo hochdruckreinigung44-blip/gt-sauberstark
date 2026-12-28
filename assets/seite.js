@@ -22,7 +22,7 @@
   const links = all('#nav a');
   function highlight() {
     const line = one('.top').offsetHeight + 70;
-    const active = ['leistungen','referenzen','betrieb','anfrage','kontakt'].filter(id=>document.getElementById(id).getBoundingClientRect().top<=line).pop();
+    const active = ['leistungen','preise','referenzen','betrieb','anfrage','kontakt'].filter(id=>document.getElementById(id).getBoundingClientRect().top<=line).pop();
     const id = (innerHeight+scrollY>=document.documentElement.scrollHeight-4) ? 'kontakt' : active;
     for(const link of links) {
       if(link.hash==='#'+id) link.setAttribute('aria-current','location');
