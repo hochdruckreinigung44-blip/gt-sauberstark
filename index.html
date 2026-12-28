@@ -89,7 +89,7 @@
   <script src="assets/seite.js?v=6" defer></script>
   <script src="assets/anfrage.js?v=9" defer></script>
 <link rel="stylesheet" href="assets/preise.css?v=4">
-<script src="assets/preise.js?v=6" defer></script>
+<script src="assets/preise.js?v=7" defer></script>
 </head>
 <body id="start">
 <a class="skip" href="#inhalt">Zum Inhalt</a>
@@ -195,7 +195,9 @@
 <div class="pc-input">
 <div class="pc-row"><strong>Arbeiten auswählen</strong><button type="button" id="resetJobs">Zurücksetzen</button></div><div id="items"></div>
 <button id="addJob" type="button">＋ Weitere Arbeit hinzufügen</button>
-<label>Entfernung ab Herne · einfache Strecke<select id="travel"><option>Bis 10 km</option><option>Über 10 bis 25 km</option><option>Über 25 bis 50 km</option><option>Über 50 km oder unklar</option></select></label>
+<label>Entfernung ab Herne · einfache Strecke (km)<input id="travel" type="text" inputmode="decimal" maxlength="9" placeholder="z. B. 12,5" aria-describedby="travelInfo travelPrice"></label>
+<p class="pc-help" id="travelInfo">1 € pro Kilometer bis 50 km, einmal je Projekt. Über 50 km oder bei unbekannter Strecke berechnen wir die Anfahrt auf Anfrage.</p>
+<p id="travelPrice" role="status"></p>
 </div>
 <aside class="pc-out">
 <p class="pc-tag">Ihr Kostenrahmen</p>
