@@ -10,7 +10,7 @@ const services = {
       "Beplankung",
       "Spachtelarbeiten",
       "Schleifarbeiten",
-      "Deckenbekleidung"
+      "Deckenbekleidung", "Trockenestrich", "Akustikpaneele", "Reparatur", "Rückbau"
     ],
     extras:[
       {
@@ -172,7 +172,7 @@ const services = {
       "Möbelmontage",
       "Küchenmontagehilfe",
       "Demontage",
-      "Allgemeine Montagehilfe"
+      "Tür oder Zarge", "Fensterbank", "Sockelleisten", "Bodenbelag entfernen", "Allgemeine Montagehilfe"
     ],
     extras:[
       {
@@ -276,6 +276,7 @@ function projectInfo() {
   const details = [
     ["Leistung", services[active].name],
     ["Arbeiten", works().join(", ") || "Noch offen"],
+    ["Anliegen", value("intent")],
     ["Projektort", value("city") || "Noch offen"],
     ["Wunschtermin", date ? date.split("-").reverse().join(".") : "Nach Absprache"]
   ];
@@ -292,6 +293,7 @@ function projectInfo() {
 
 function refresh() {
   ++revision;
+  field("waNext").hidden=true;
   if (!sending) {
     form.querySelector(".rq-submit").disabled = false;
     field("submit-label").textContent = direct ? "Anfrage senden" : "E-Mail vorbereiten";
@@ -343,6 +345,7 @@ function showError(id, text) {
 
 function validate() {
   const errors = {
+    city:!(/^[0-9]{5}$/.test(value("city")) || /[a-zäöüß]{2}/i.test(value("city"))) && "Bitte Ort oder fünfstellige PLZ eingeben.",
     works:!picked && !works().length && "Bitte wählen Sie mindestens eine Arbeit aus.",
     date:(field("date").validity.badInput || (value("date") &&
           (value("date") < dateToday() || value("date").length !== 10))) &&
@@ -350,7 +353,7 @@ function validate() {
     area:!picked && value("area") && !decimal(value("area")) && "Bitte geben Sie eine Fläche größer als null ein, z. B. 35,5.",
     hours:!picked && value("hours") && !decimal(value("hours")) && "Bitte geben Sie eine Stundenzahl größer als null ein, z. B. 8.",
     customerName:!value("customerName") && "Bitte geben Sie Ihren Namen ein.",
-    customerContact:!contactValid(value("customerContact")) && "Bitte geben Sie eine Telefonnummer oder E-Mail-Adresse ein."
+    customerContact:field("intent").selectedIndex===3 && (!contactValid(value("customerContact")) || value("customerContact").includes("@")) ? "Für einen Rückruf bitte Ihre Telefonnummer angeben." : !contactValid(value("customerContact")) && "Bitte geben Sie eine Telefonnummer oder E-Mail-Adresse ein."
   };
   let first;
   for (const [id, error] of Object.entries(errors)) {
@@ -367,7 +370,7 @@ function mailDraft() {
   const lines = [
     "Guten Tag,",
     "",
-    "bitte erstellen Sie mir ein unverbindliches Angebot für folgendes Projekt.",
+    ["bitte erstellen Sie mir ein unverbindliches Angebot.", "bitte prüfen Sie eine günstigere Lösung für mein Projekt.", "ich hätte gern eine Beratung zu diesem Projekt.", "bitte rufen Sie mich wegen meines Projekts zurück."][field("intent").selectedIndex],
     "",
     ...projectInfo().map(([caption, text]) => caption + ": " + text),
     "",
@@ -454,7 +457,7 @@ async function submitDirect() {
 
 form.addEventListener("submit", event => {
   event.preventDefault();
-  if (sending || !validate()) return;
+  if (value("website") || sending || !validate()) return;
   if (direct) return submitDirect();
   const {body, href} = mailDraft();
   if (href.length > 1800) {
@@ -474,6 +477,7 @@ field("rq-copy").addEventListener("click", async () => {
     await navigator.clipboard.writeText(body);
     if (stamp !== revision) return;
     field("rq-manual").hidden = true;
+    field("waNext").hidden=false;
     field("rq-status").textContent = "Text kopiert. In WhatsApp oder eine E-Mail an " + recipient + " einfügen und absenden.";
   } catch {
     if (stamp === revision) manual(body, "Bitte kopieren Sie den markierten Text in Ihre E-Mail.");
@@ -497,6 +501,12 @@ document.querySelectorAll('a[href="#anfrage"][data-service]').forEach(link => {
 select.addEventListener("change", () => selectService(select.value));
 form.addEventListener("input", event => {
   if (event.target === select) return;
+  if (event.target === field("intent")){
+    const callback=event.target.selectedIndex===3;
+    field("customerContact").inputMode=callback?"tel":"text";
+    form.querySelector('label[for="customerContact"]').textContent=callback?"Telefon für Rückruf *":"Telefon oder E-Mail *";
+    showError("customerContact","");
+  }
   const id = event.target.type === "checkbox" ? "works" : event.target.id;
   if (id && field(id+"Error")) showError(id, "");
   refresh();
@@ -510,7 +520,17 @@ function useEstimate(text){
 }
 field("unpick").onclick=()=>useEstimate("");
 document.addEventListener("useprice",e=>useEstimate(e.detail.summary));
-document.addEventListener("pricechange",e=>{if(picked) useEstimate(e.detail)});
+let linked=false;
+document.addEventListener("pricechange",e=>{
+  if(picked || linked) {
+    linked=true;
+    useEstimate(e.detail);
+    if(!picked) form.querySelector(".rq-note").textContent="Die Berechnung ist unvollständig. Bitte oben ergänzen oder die Arbeiten hier selbst wählen.";
+  }
+});
+field("unpick").addEventListener("click",()=>{linked=false});
+form.addEventListener("input",()=>{if(!picked) linked=false});
+document.querySelectorAll("a[data-service]").forEach(el=>el.addEventListener("click",()=>{linked=false}));
 if(navigator.share && navigator.canShare){
   field("shareJob").hidden=field("shareFiles").hidden=false;
   field("shareJob").onclick=async()=>{
