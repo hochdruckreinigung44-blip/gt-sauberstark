@@ -54,3 +54,10 @@ body.pc-print>:not(main),body.pc-print main>:not(#preise),.pc-print .pc-input,.p
 #preise .pc-job:first-child .pc-row{margin-top:8px}
 @media(min-width:851px) and (min-height:740px){#preise .pc-out{position:sticky;top:calc(var(--head) + 10px);max-height:calc(100vh - var(--head) - 25px);overflow:auto}}
 @media print{#preise .pc-out{position:static;max-height:none;overflow:visible}}
+.pc-search{margin:0 0 16px}
+#preise .pc-search input{appearance:auto;padding-left:40px;background:#f6f9fa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23355462' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M13 13L19 19'/%3E%3C/svg%3E") no-repeat 12px center}
+.pc-search [role=status]:not(:empty){margin-top:8px;font-size:.85rem;color:#475b62}
+.pc-results{margin-top:6px;border:1px solid #bfccd0;border-radius:10px;overflow:auto;max-height:240px}
+#preise .pc-results button{display:block;width:100%;text-align:left;text-decoration:none;padding:11px 14px;min-height:46px;font-size:.95rem}
+#preise .pc-results button+button{border-top:1px solid #e3eaec}
+#preise .pc-results button:is(:hover,:focus-visible){background:#ffebd4;color:#552a00;outline-offset:-3px}
