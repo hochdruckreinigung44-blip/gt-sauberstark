@@ -16,7 +16,7 @@
   close.hidden = false;
   reopen.hidden = false;
   notice.classList.add('floating');
-  display(true);
+  display(false);
   if ('ResizeObserver' in window) new ResizeObserver(fit).observe(notice);
   else window.addEventListener('resize', fit);
 
