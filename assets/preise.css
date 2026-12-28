@@ -45,3 +45,12 @@ body.pc-print>:not(main),body.pc-print main>:not(#preise),.pc-print .pc-input,.p
 .pc-live strong{color:#ffac56;text-align:right;font-size:1rem}
 .pc-job select,.pc-job input{scroll-margin-top:85px}
 }
+
+#preise .pc-unsure{display:flex;align-items:center;gap:10px;font-weight:650;margin-top:12px;cursor:pointer}
+#preise .pc-unsure input{appearance:auto;width:19px;height:19px;min-height:0;margin:0;accent-color:#773a00}
+#preise input:disabled{background:#e8edee;color:#52666e}
+#preise #resetJobs{font-size:.85rem;color:#48606a}
+#preise .pc-out{align-self:start}
+#preise .pc-job:first-child .pc-row{margin-top:8px}
+@media(min-width:851px) and (min-height:740px){#preise .pc-out{position:sticky;top:calc(var(--head) + 10px);max-height:calc(100vh - var(--head) - 25px);overflow:auto}}
+@media print{#preise .pc-out{position:static;max-height:none;overflow:visible}}
