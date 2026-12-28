@@ -17,6 +17,10 @@ const pcs=["Anzahl",100], length=["Gesamtlänge (m)",500];
 const supply=["Material",["Von Ihnen gestellt","Von G&T geliefert"]];
 const removal=["Altteil",["Kein Ausbau","Ausbau und Entsorgung"]];
 const fit=["Öffnung",["Passendes Standardmaß","Anpassung / Sondermaß"]];
+const flooring=["Bodenbelag",["Vom Kunden gestellt","G&T · Standardqualität","G&T · Premiumqualität"]];
+const prep=["Untergrund",["Verlegereif","Schleifen und grundieren","Grundieren und spachteln bis 3 mm","Unklar / größere Unebenheiten"]];
+const mat=["Trittschalldämmung",["Integriert oder gestellt","Passende Unterlage von G&T","Noch zu prüfen"]];
+const floorNote="Gerade Verlegung in freien Räumen. Bei Lieferung inkl. 7 % Verschnitt auf den Belag. Altbelag, Sockelleisten und Profile bei Bedarf separat hinzufügen.";
 const options={
  door:["Innentür mit Zarge","montage","Tür",[145,200],145,{pcs,supply,removal,fit},"Einflügelige Standard-Innentür mit Umfassungszarge und Drücker. Bei Lieferung inklusive weißem Standard-Türset. Wandöffnung separat. Ab drei gleichen Türen in einer Position sinkt der Montagepreis je Tür."],
  leaf:["Türblatt wechseln","montage","Türblatt",[45,85],85,{pcs,supply,removal,fit},"Passendes Standard-Türblatt in vorhandene Zarge einhängen. Beschläge werden übernommen."],
@@ -43,6 +47,9 @@ const options={
  ceiling:["Decke abhängen",dry,"Deckenbekleidung",[50,80],350,{qty,height,layers,finish},"Glatte Gipskartondecke mit Unterkonstruktion, Material und Montage bis 30 cm Abhängung. Ohne Elektroarbeiten oder Dämmung."],
  lining:["Vorsatzschale",dry,"Vorsatzschale",[40,60],300,{qty,height,layers,insulation,finish},"Einseitige Verkleidung mit Unterkonstruktion, Material und Montage. Ohne Installationen."],
  skim:["Spachteln und Schleifen",dry,"Spachtelarbeiten",[10,16],180,{qty,height,finish},"Unverspachtelte Gipskartonflächen. Jede zu bearbeitende Seite zählen. Bei neuen Wänden und Decken oben bereits enthalten."],
+ clickVinyl:["Klickvinyl · schwimmend verlegen","montage","Vinylboden",[18,28],180,{qty,flooring,prep,mat},floorNote+" Keine zusätzliche Dämmung bei integrierter Unterlage."],
+ glueVinyl:["Klebevinyl · vollflächig verkleben","montage","Vinylboden",[25,38],220,{qty,flooring,prep},floorNote+" Inklusive Klebstoff. Der Untergrund muss glatt und klebegeeignet sein."],
+ laminate:["Laminat · schwimmend verlegen","montage","Laminatboden",[16,25],160,{qty,flooring,prep,mat},floorNote+" Nur eine geeignete Unterlage einplanen."],
  floor:["Trockenestrich",dry,"Trockenestrich",[45,65],350,{qty,fill:["Ausgleichsschüttung",["Keine","Bis 3 cm","Über 3 bis 6 cm","Höher / unbekannt"]]},"Inklusive Estrichelementen und Verlegung auf geeignetem Untergrund. Ohne Rückbau und Oberbelag."],
  clean:["Unterhaltsreinigung","reinigung","Unterhaltsreinigung",[1.5,3],65,{qty},"Normaler Verschmutzungsgrad, inklusive Reinigungsmitteln. Preis je Termin, ohne Fenster."],
  deep:["Grundreinigung","reinigung","Grundreinigung",[3,8],110,{qty},"Frei zugängliche Innenflächen inklusive Reinigungsmitteln. Ohne Fenster und Sonderverschmutzungen."],
@@ -66,6 +73,21 @@ function price(kind,v){
  const wall=kind==="wall";
  const count=v.pcs||v.length||(wall?v.w*v.h:v.hours?v.hours*(v.team+1):v.qty);
  let rate=base;
+ if(v.flooring!==undefined){
+   const material=kind==="laminate"?[[0,0],[15,25],[26,38]]:[[0,0],[20,35],[35,55]];
+   const preparation=[[0,0],[5,9],[10,18],[0,0]];
+   const pad=v.mat===1?[4,8]:[0,0];
+   const labour=times(base,count).map(n=>Math.max(n,min));
+   const delivery=times(material[v.flooring],count*1.07);
+   const preparationCost=times(preparation[v.prep],count);
+   const padCost=times(pad,count);
+   const total=[delivery,preparationCost,padCost].reduce(plus,labour);
+   const breakdown=[count.toLocaleString("de-DE")+" m² × "+range(base)+" Verlegung · mindestens "+euro(min)];
+   if(v.flooring) breakdown.push("Belag inkl. Verschnitt "+range(delivery));
+   if(v.prep) breakdown.push("Untergrund "+range(preparationCost));
+   if(v.mat===1) breakdown.push("Unterlage "+range(padCost));
+   return {total,line:breakdown.join(" · "),custom:v.prep===3||v.mat===2};
+ }
  const bulk=kind==="door" && count>=3;
  if(bulk) rate=[110,165];
  if(v.cover===1) rate=[4,7];
@@ -105,6 +127,9 @@ function label(text,input){
  return l;
 }
 const aliases={
+ clickVinyl:"klick vinyl klickvinyl vinylboden schwimmen schwimmend verlegen clickvinyl designboden boden legen spc",
+ glueVinyl:"klebe vinyl vinylboden kleben klebevinyl verkleben verlegen designboden boden legen dryback",
+ laminate:"laminat klicklaminat schwimmen schwimmend verlegen laminatboden boden legen",
  door:"zimmertür tür einbauen montieren austauschen türen wechseln türrahmen",
  leaf:"türblatt tauschen tür wechseln",frame:"türrahmen türzarge einbauen",
  glass:"glastür einbauen",slide:"schiebetür einbauen",entry:"eingangstür einbauen wohnungstür",
@@ -121,7 +146,7 @@ const aliases={
  skirting:"fußleisten fussleisten",assembly:"möbel aufbauen montage",kitchen:"küche demontieren küchenabbau"
 };
 const normalizeSearch=text=>text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
- .replace(/ß/g,"ss").replace(/([aou])e/g,"$1").replace(/[^a-z0-9]+/g," ").trim();
+ .replace(/venyl/g,"vinyl").replace(/ß/g,"ss").replace(/([aou])e/g,"$1").replace(/[^a-z0-9]+/g," ").trim();
 const searchIndex=Object.entries(options).map(([key,o])=>({
  key,title:o[0],name:normalizeSearch(o[0]),tokens:normalizeSearch([o[0],o[2],aliases[key]].join(" "))
 }));
@@ -252,7 +277,7 @@ function update(){
    const result=unsure?{custom:true}:price(kind,v);
    custom ||= result.custom;
    if(!result.custom) grand=plus(grand,result.total);
-   rows.push([opt[0],result.custom?"Auf Anfrage":range(result.total),details.join(" · "),result.custom?"Bitte Maße oder Fotos zur Klärung nachreichen.":result.line]);
+   rows.push([opt[0],result.custom?"Auf Anfrage":range(result.total),details.join(" · "),result.custom?"Bitte Maße, Untergrund oder Ausführung mit uns klären.":result.line]);
  }
  const travel=get("travel");
  const fee=[0,35,75,null][travel.selectedIndex];
@@ -304,7 +329,7 @@ items.before(live);
 root.querySelector(".pc-out").id="kalkulation";
 const quick=document.createElement("div");
 quick.className="pc-quick";
-for(const [kind,name] of [["door","Tür"],["sill","Fensterbank"],["wall","Wand"],["ceiling","Decke"]]){
+for(const [kind,name] of [["door","Tür"],["clickVinyl","Klickvinyl"],["glueVinyl","Klebevinyl"],["sill","Fensterbank"],["wall","Wand"],["ceiling","Decke"]]){
  const btn=document.createElement("button");
  btn.type="button";btn.textContent="+ "+name;
  btn.onclick=()=>add(kind).focus();
