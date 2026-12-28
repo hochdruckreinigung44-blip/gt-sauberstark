@@ -14,15 +14,15 @@ const insulation=["Mineralwolle",["Mit Dämmung","Ohne Dämmung"]];
 const load=["Zugang",["Ebenerdig / Aufzug","Treppe · 1.–2. OG","Treppe · ab 3. OG"]];
 const dry="trockenbau";
 const pcs=["Anzahl",100], length=["Gesamtlänge (m)",500];
-const supply=["Material",["Von Ihnen gestellt","Von G&T geliefert"]];
+const supply=["Material",["Von Ihnen gestellt","G&T · Preis auf Anfrage"]];
 const removal=["Altteil",["Kein Ausbau","Ausbau und Entsorgung"]];
 const fit=["Öffnung",["Passendes Standardmaß","Anpassung / Sondermaß"]];
 const flooring=["Bodenbelag",["Vom Kunden gestellt","G&T · Standardqualität","G&T · Premiumqualität"]];
 const prep=["Untergrund",["Verlegereif","Schleifen und grundieren","Grundieren und spachteln bis 3 mm","Unklar / größere Unebenheiten"]];
 const mat=["Trittschalldämmung",["Integriert oder gestellt","Passende Unterlage von G&T","Noch zu prüfen"]];
-const floorNote="Gerade Verlegung in freien Räumen. Bei Lieferung inkl. 7 % Verschnitt auf den Belag. Altbelag, Sockelleisten und Profile bei Bedarf separat hinzufügen.";
+const floorNote="Gerade Verlegung in freien Räumen. Angezeigt wird nur die Arbeit. Material und Verbrauchsmittel bei Bedarf auf Anfrage. Altbelag, Sockelleisten und Profile bei Bedarf separat hinzufügen.";
 const options={
- door:["Innentür mit Zarge","montage","Tür",[145,200],145,{pcs,supply,removal,fit},"Einflügelige Standard-Innentür mit Umfassungszarge und Drücker. Bei Lieferung inklusive weißem Standard-Türset. Wandöffnung separat. Ab drei gleichen Türen in einer Position sinkt der Montagepreis je Tür."],
+ door:["Innentür mit Zarge","montage","Tür",[145,200],145,{pcs,supply,removal,fit},"Einflügelige Standard-Innentür mit Umfassungszarge und Drücker. Türset und Beschläge sind nicht eingerechnet. Wandöffnung separat. Ab drei gleichen Türen in einer Position sinkt der Montagepreis je Tür."],
  leaf:["Türblatt wechseln","montage","Türblatt",[45,85],85,{pcs,supply,removal,fit},"Passendes Standard-Türblatt in vorhandene Zarge einhängen. Beschläge werden übernommen."],
  frame:["Nur Zarge montieren","montage","Zarge",[105,170],105,{pcs,supply,removal,fit},"Standard-Holzzarge für eine passende Wandöffnung. Ohne Türblatt."],
  glass:["Glastür einbauen","montage","Glastür",[150,260],150,{pcs,supply,removal,fit},"Innentür aus Glas mit Beschlägen in geeignete vorhandene Zarge."],
@@ -33,24 +33,24 @@ const options={
  outside:["Fensterbank außen","montage","Außenbank",[0,0],0,{pcs,width:["Breite je Bank (cm)",500],removal},"Preis nach Prüfung von Abdichtung, Fassade und Zugang. Fotos bitte beifügen."],
  reveal:["Fensterlaibung verkleiden",dry,"Laibung",[30,50],110,{length,finish},"Beide Seiten und Oberkante zusammen messen. Innen bis 25 cm Tiefe mit Gipskarton."],
  hatch:["Revisionsklappe einbauen",dry,"Klappe",[75,125],100,{pcs,supply},"Bis 40 × 40 cm in bestehendem Gipskarton ohne Brandschutzanforderung."],
- pipe:["Rohrkasten bauen",dry,"Kasten",[45,80],150,{length,finish},"Zweiseitige GK-Verkleidung bis 30 × 30 cm inklusive Material. Keine Leitungsarbeiten."],
+ pipe:["Rohrkasten bauen",dry,"Kasten",[45,80],150,{length,finish},"Zweiseitige GK-Verkleidung bis 30 × 30 cm ohne Material. Keine Leitungsarbeiten."],
  niche:["Wandnische herstellen",dry,"Nische",[125,210],150,{pcs},"Kleine Nische in einer neuen Trockenbauwand, bis 60 × 60 cm, Q2. Ohne Beleuchtung."],
  slope:["Dachschräge verkleiden",dry,"Dachschräge",[45,75],300,{qty,layers,finish,height},"Gipskarton auf vorhandener geeigneter Unterkonstruktion. Ohne Dämmung und Dampfbremse."],
- repair:["Löcher in Gipskarton schließen",dry,"Reparatur",[45,75],95,{pcs},"Bis 20 cm je Stelle, inklusive Material und Q2. Ohne Anstrich."],
+ repair:["Löcher in Gipskarton schließen",dry,"Reparatur",[45,75],95,{pcs},"Bis 20 cm je Stelle, inklusive Q2, ohne Material. Ohne Anstrich."],
  strip:["Trockenbauwand rückbauen",dry,"Rückbau",[25,45],220,{qty,height},"Leere, nichttragende Standardwand ohne Leitungen, inklusive Entsorgung. Keine Schadstoffe."],
- skirting:["Sockelleisten montieren","montage","Leisten",[6,11],85,{length,supply},"Gerade Standardleisten inklusive Zuschnitt. Bei Lieferung weiße MDF-Leisten."],
+ skirting:["Sockelleisten montieren","montage","Leisten",[6,11],85,{length,supply},"Gerade Standardleisten inklusive Zuschnitt. Leisten auf Anfrage."],
  trim:["Übergangsprofile montieren","montage","Profile",[20,40],70,{pcs,supply},"Je Türdurchgang bis 1 m Breite, ohne Untergrundarbeiten."],
  cabinet:["Schrank aufbauen","montage","Schrank",[85,155],85,{pcs},"Freistehender zweitüriger Standardschrank als Bausatz vom Kunden."],
  shelf:["Wandregal befestigen","montage","Regal",[25,50],75,{pcs},"Kleine Regale vom Kunden, geeigneter Untergrund und freie Montagefläche."],
 
- wall:["Trennwand",dry,"Trockenbauwand",[60,80],350,{w:["Länge (m)",100],h:["Höhe (m)",6],layers,insulation,finish,doors:["Türöffnungen",["0","1","2","3","4"]]},"Wand nur einmal messen. Beide Seiten, Material und Montage inklusive. Öffnungen nicht abziehen. Ohne Türblatt, Zarge und Anstrich."],
- ceiling:["Decke abhängen",dry,"Deckenbekleidung",[50,80],350,{qty,height,layers,finish},"Glatte Gipskartondecke mit Unterkonstruktion, Material und Montage bis 30 cm Abhängung. Ohne Elektroarbeiten oder Dämmung."],
- lining:["Vorsatzschale",dry,"Vorsatzschale",[40,60],300,{qty,height,layers,insulation,finish},"Einseitige Verkleidung mit Unterkonstruktion, Material und Montage. Ohne Installationen."],
+ wall:["Trennwand",dry,"Trockenbauwand",[60,80],350,{w:["Länge (m)",100],h:["Höhe (m)",6],layers,insulation,finish,doors:["Türöffnungen",["0","1","2","3","4"]]},"Wand nur einmal messen. Montage beider Seiten ohne Material. Öffnungen nicht abziehen. Ohne Türblatt, Zarge und Anstrich."],
+ ceiling:["Decke abhängen",dry,"Deckenbekleidung",[50,80],350,{qty,height,layers,finish},"Glatte Gipskartondecke mit Montage der Unterkonstruktion ohne Material bis 30 cm Abhängung. Ohne Elektroarbeiten oder Dämmung."],
+ lining:["Vorsatzschale",dry,"Vorsatzschale",[40,60],300,{qty,height,layers,insulation,finish},"Einseitige Verkleidung mit Montage der Unterkonstruktion ohne Material. Ohne Installationen."],
  skim:["Spachteln und Schleifen",dry,"Spachtelarbeiten",[10,16],180,{qty,height,finish},"Unverspachtelte Gipskartonflächen. Jede zu bearbeitende Seite zählen. Bei neuen Wänden und Decken oben bereits enthalten."],
  clickVinyl:["Klickvinyl · schwimmend verlegen","montage","Vinylboden",[18,28],180,{qty,flooring,prep,mat},floorNote+" Keine zusätzliche Dämmung bei integrierter Unterlage."],
- glueVinyl:["Klebevinyl · vollflächig verkleben","montage","Vinylboden",[25,38],220,{qty,flooring,prep},floorNote+" Inklusive Klebstoff. Der Untergrund muss glatt und klebegeeignet sein."],
+ glueVinyl:["Klebevinyl · vollflächig verkleben","montage","Vinylboden",[25,38],220,{qty,flooring,prep},floorNote+" Klebstoff ist Material und nicht eingerechnet. Der Untergrund muss glatt und klebegeeignet sein."],
  laminate:["Laminat · schwimmend verlegen","montage","Laminatboden",[16,25],160,{qty,flooring,prep,mat},floorNote+" Nur eine geeignete Unterlage einplanen."],
- floor:["Trockenestrich",dry,"Trockenestrich",[45,65],350,{qty,fill:["Ausgleichsschüttung",["Keine","Bis 3 cm","Über 3 bis 6 cm","Höher / unbekannt"]]},"Inklusive Estrichelementen und Verlegung auf geeignetem Untergrund. Ohne Rückbau und Oberbelag."],
+ floor:["Trockenestrich",dry,"Trockenestrich",[45,65],350,{qty,fill:["Ausgleichsschüttung",["Keine","Bis 3 cm","Über 3 bis 6 cm","Höher / unbekannt"]]},"Nur Verlegung auf geeignetem Untergrund, ohne Estrichelemente und Schüttmaterial. Ohne Rückbau und Oberbelag."],
  clean:["Unterhaltsreinigung","reinigung","Unterhaltsreinigung",[1.5,3],65,{qty},"Normaler Verschmutzungsgrad, inklusive Reinigungsmitteln. Preis je Termin, ohne Fenster."],
  deep:["Grundreinigung","reinigung","Grundreinigung",[3,8],110,{qty},"Frei zugängliche Innenflächen inklusive Reinigungsmitteln. Ohne Fenster und Sonderverschmutzungen."],
  build:["Bauendreinigung","reinigung","Bauendreinigung",[4,9],150,{qty},"Leere Räume nach Bauarbeiten, inklusive Reinigungsmitteln. Ohne Bauschutt, Farbreste und Fenster."],
@@ -59,7 +59,7 @@ const options={
  garden:["Gartenpflege","garten","Allgemeine Gartenpflege",[40,58],80,{hours,team},"Pflegearbeiten mit Standardgerät. Ohne Grünschnittentsorgung und Pflanzen."],
  house:["Hausmeisterhilfe","hausmeister","Kleine Hilfsarbeiten",[35,48],70,{hours,team},"Einfache Hilfsarbeiten ohne Ersatzteile und Fachinstallationen."],
  spots:["Ausschnitte für Einbauspots",dry,"Spots",[10,18],75,{pcs},"Runde Ausschnitte an markierten Positionen in einer neuen GK-Decke. Ohne Leuchten, Leitungen und Elektroarbeiten."],
- panels:["Akustikpaneele montieren",dry,"Paneele",[25,45],120,{qty,height},"Montage gestellter Paneele auf vorbereiteter, ebener Wand. Ohne Unterkonstruktion."],
+ panels:["Akustikpaneele montieren",dry,"Paneele",[25,45],120,{qty,height},"Montage der Paneele auf vorbereiteter, ebener Wand. Ohne Unterkonstruktion."],
  removeFloor:["Bodenbelag entfernen","montage","Rückbau",[5,9],120,{qty,cover:["Belag",["Klicklaminat","Teppich · lose","Teppich · verklebt"]]},"Nur Rückbau auf freier Fläche, ohne Entsorgung, Klebereste und Schadstoffe. Unbekannte Altbeläge vorher prüfen lassen."],
  paper:["Tapete entfernen","montage","Tapete",[5,10],100,{qty,paper:["Schichten",["Einlagig","Mehrlagig"]]},"Wandfläche ohne Fenster und Türen. Ohne Entsorgung, Spachteln und Anstrich."],
  kitchen:["Küche abbauen","montage","Küchenabbau",[60,95],150,{length,haul:["Abtransport",["Bleibt vor Ort","Mit Entsorgung"]]},"Länge der gesamten Küchenzeile mit Ober- und Unterschränken. Anschlüsse vorab fachgerecht trennen lassen. Ohne Steinplatten oder Insel."],
@@ -68,24 +68,32 @@ const options={
  lawn:["Rasen mähen","garten","Rasen",[0.45,0.85],55,{qty,waste:["Grünschnitt",["Bleibt vor Ort","Abfuhr bis 1 m³","Abfuhr bis 2 m³"]]},"Normal gepflegte, ebene und zugängliche Rasenfläche. Preis pro Einsatz."],
  assembly:["Montagehilfe","montage","Allgemeine Montagehilfe",[42,55],85,{hours,team},"Auf- oder Abbau vorhandener Möbel. Ohne Teile, Elektro- oder Wasseranschlüsse."]
 };
+// Indicative labour-only rates. Procurement is quoted individually.
+const labourRates={
+ wall:[38,55],ceiling:[35,55],lining:[25,42],floor:[22,35],skim:[8,14],
+ pipe:[32,55],reveal:[22,38],niche:[95,160],repair:[35,60],slope:[30,50]
+};
+for(const key of [...Object.keys(labourRates),"panels","outside"]){
+ const item=options[key];
+ if(labourRates[key]) item[3]=labourRates[key];
+ item[5]={...item[5],supply};
+}
 function price(kind,v){
  const [, , ,base,min]=options[kind];
  const wall=kind==="wall";
  const count=v.pcs||v.length||(wall?v.w*v.h:v.hours?v.hours*(v.team+1):v.qty);
  let rate=base;
  if(v.flooring!==undefined){
-   const material=kind==="laminate"?[[0,0],[15,25],[26,38]]:[[0,0],[20,35],[35,55]];
-   const preparation=[[0,0],[5,9],[10,18],[0,0]];
-   const pad=v.mat===1?[4,8]:[0,0];
+   const preparation=[[0,0],[4,7],[6,12],[0,0]];
    const labour=times(base,count).map(n=>Math.max(n,min));
-   const delivery=times(material[v.flooring],count*1.07);
+
    const preparationCost=times(preparation[v.prep],count);
-   const padCost=times(pad,count);
-   const total=[delivery,preparationCost,padCost].reduce(plus,labour);
+
+   const total=plus(labour,preparationCost);
    const breakdown=[count.toLocaleString("de-DE")+" m² × "+range(base)+" Verlegung · mindestens "+euro(min)];
-   if(v.flooring) breakdown.push("Belag inkl. Verschnitt "+range(delivery));
-   if(v.prep) breakdown.push("Untergrund "+range(preparationCost));
-   if(v.mat===1) breakdown.push("Unterlage "+range(padCost));
+
+   if(v.prep) breakdown.push("Vorarbeit ohne Material "+range(preparationCost));
+
    return {total,line:breakdown.join(" · "),custom:v.prep===3||v.mat===2};
  }
  const bulk=kind==="door" && count>=3;
@@ -93,23 +101,17 @@ function price(kind,v){
  if(v.cover===1) rate=[4,7];
  if(v.cover===2) rate=[9,16];
  if(v.paper) rate=[10,18];
- const materials={door:[180,350],leaf:[95,200],frame:[90,180],glass:[260,520],slide:[200,440],hatch:[30,65],skirting:[4,10],trim:[10,25]};
- if(v.supply && kind!=="entry") rate=plus(rate,materials[kind]);
- if(kind==="sill"){
-   const perMetre=[[0,0],[30,55],[60,105],[95,170]][v.board];
-   rate=times(plus(rate,perMetre),Math.max(1,v.width/100)*(v.depth===1?1.25:1));
- }
- if(v.removal && kind==="sill") rate=plus(rate,times([20,25],v.width/100));
- else if(v.removal) rate=plus(rate,["door","frame","slide"].includes(kind)?[50,95]:[25,55]);
- if(v.layers) rate=plus(rate,wall?[24,38]:[12,19]);
- if(v.insulation===0) rate=plus(rate,[8,12]);
- if(v.finish) rate=plus(rate,times(v.finish===1?[10,15]:[20,30],wall?2:1));
- if(v.fill) rate=plus(rate,v.fill===1?[9,15]:[16,25]);
+ if(kind==="sill") rate=times(rate,Math.max(1,v.width/100)*(v.depth===1?1.25:1));
+ if(v.removal) rate=plus(rate,["door","frame","slide"].includes(kind)?[35,65]:[15,35]);
+ if(v.layers) rate=plus(rate,wall?[12,22]:[6,11]);
+ if(v.insulation===0) rate=plus(rate,[4,7]);
+ if(v.finish) rate=plus(rate,times(v.finish===1?[7,12]:[15,24],wall?2:1));
+ if(v.fill) rate=plus(rate,v.fill===1?[5,9]:[9,15]);
  if(v.volume===1) rate=[12,18];
  if(v.volume===2) rate=[32,40];
  if(v.load) rate=times(rate,1+v.load*.15);
  if(v.dirt) rate=plus(rate,[2,4]);
- const doors=times([100,180],v.doors||0);
+ const doors=times([75,130],v.doors||0);
  const extra=v.haul?[80,200]:times([35,65],v.waste||0);
  const total=plus(plus(times(rate,count),doors).map(n=>Math.max(n,min)),extra);
  const line=count.toLocaleString("de-DE",{maximumFractionDigits:4})+(v.pcs?" Stück":v.length?" m":v.hours?" Personenstd.":" m²")+" × "+range(rate)+(v.doors?" + Öffnungen "+range(doors):"")+" · mindestens "+euro(min)+(extra[0]?" zzgl. Abfuhr "+range(extra):"")+(bulk?" · Mengenpreis enthalten":"");
@@ -252,7 +254,7 @@ function add(kind="door"){
 }
 function update(){
  const rows=[];
- let invalid="",grand=[0,0],custom=false;
+ let invalid="",grand=[0,0],custom=false,hasLabour=false,other=false,quote=false;
  for(const [i,job] of Array.from(items.children).entries()){
    const kind=job.dataset.kind, opt=options[kind], v={},details=[];
    job.querySelector("b").textContent="Position "+(i+1);
@@ -274,24 +276,39 @@ function update(){
      details.push(title+": "+raw);
    }
    if(invalid) continue;
+   const labourOnly=["supply","board","flooring"].some(k=>k in v);
+   const requestMaterial=!!(v.supply||v.board||v.flooring||v.mat===1);
+   hasLabour ||= labourOnly;
+   other ||= !labourOnly;
+   quote ||= requestMaterial;
+   if(labourOnly) details.push(requestMaterial?"Materialpreis auf Anfrage":"Material vom Kunden · ohne Materialkosten");
+   if(v.removal) details.push("Ausbau eingerechnet, Entsorgung auf Anfrage");
    const result=unsure?{custom:true}:price(kind,v);
    custom ||= result.custom;
    if(!result.custom) grand=plus(grand,result.total);
-   rows.push([opt[0],result.custom?"Auf Anfrage":range(result.total),details.join(" · "),result.custom?"Bitte Maße, Untergrund oder Ausführung mit uns klären.":result.line]);
+   rows.push([opt[0],result.custom?"Auf Anfrage":(labourOnly?"Arbeit ":"")+range(result.total),details.join(" · "),result.custom?"Bitte Maße, Untergrund oder Ausführung mit uns klären.":result.line]);
  }
  const travel=get("travel");
  const fee=[0,35,75,null][travel.selectedIndex];
  custom ||= fee===null;
- if(!invalid) rows.push(["Anfahrt",fee===null?"Auf Anfrage":fee?euro(fee):"Inklusive",travel.value]);
+ if(!invalid) rows.push(["Anfahrt",fee===null?"Auf Anfrage":fee?(hasLabour?"Separat · ":"")+euro(fee):"Inklusive",travel.value]);
  if(invalid) rows.length=0;
- const estimate=range([Math.floor((grand[0]+(fee||0))/5)*5,Math.ceil((grand[1]+(fee||0))/5)*5]);
+ const travelIncluded=hasLabour?0:(fee||0);
+ const estimate=range([Math.floor((grand[0]+travelIncluded)/5)*5,Math.ceil((grand[1]+travelIncluded)/5)*5]);
  const cost=custom&&!grand[0]?"Auf Anfrage":estimate;
  const partial=custom&&grand[0]>0;
- root.querySelector(".pc-out .pc-tag").textContent=partial?"Zwischensumme · offene Kosten":"Ihr Kostenrahmen";
- get("liveCost").previousElementSibling.textContent=partial?"Teilbetrag":"Gesamtpreis";
+ const title=hasLabour?(other?"Leistungen ohne Baumaterial":"Nur Arbeitskosten"):"Ihr Kostenrahmen";
+ root.querySelector(".pc-out .pc-tag").textContent=(partial?"Teilbetrag · ":"")+title;
+ get("liveCost").previousElementSibling.textContent=partial?"Teilbetrag":hasLabour?(other?"Leistungen":"Arbeit"):"Richtpreis";
+ const note=[
+   hasLabour?(quote?"Materialpreis auf Anfrage.":"Material wird von Ihnen gestellt."):"",
+   hasLabour&&fee!==0?"Anfahrt separat.":"",
+   custom?"Offene Positionen sind nicht eingerechnet.":"",
+   "Unverbindlich auf 5 € gerundet."
+ ].filter(Boolean).join(" ");
  get("sum").textContent=invalid?"Angaben ergänzen":cost;
  get("liveCost").textContent=get("sum").textContent;
- get("statusPrice").textContent=invalid||(custom?"Offene Positionen und ungeklärte Anfahrt sind nicht eingerechnet. Wir prüfen diese vor einem Angebot.":"Inklusive Anfahrt · unverbindlich auf 5 € gerundet");
+ get("statusPrice").textContent=invalid||note;
  get("bill").replaceChildren(...rows.map(row=>{
    const line=document.createElement("div");
    line.className="pc-line";
@@ -299,9 +316,9 @@ function update(){
    return line;
  }));
  for(const id of ["take","printJob"]) get(id).hidden=!!invalid;
- get("take").textContent=custom?"Offene Kosten klären":"Kalkulation zur Anfrage hinzufügen";
+ get("take").textContent=quote?"Arbeit und Material anfragen":custom?"Offene Kosten klären":"Kalkulation zur Anfrage hinzufügen";
  quick.hidden=get("addJob").hidden=items.children.length>=12;
- const summary=invalid?"":rows.map(r=>r.slice(0,3).join(" | ")).join("\n")+(partial?"\nTeilbetrag ohne offene Kosten: ":"\nRichtpreis: ")+cost;
+ const summary=invalid?"":rows.map(r=>r.slice(0,3).join(" | ")).join("\n")+"\n"+(partial?"Teilbetrag · ":"")+title+": "+cost+"\n"+note;
  document.dispatchEvent(new CustomEvent("pricechange",{detail:summary}));
  return summary;
 }
