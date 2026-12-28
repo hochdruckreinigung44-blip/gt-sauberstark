@@ -1,0 +1,37 @@
+#preise{background:#f1f4f3;padding:clamp(36px,6vw,80px) 0}
+#preise h2{font-size:clamp(2rem,4vw,3.8rem);letter-spacing:-.05em;line-height:1.13;margin:.3em 0}
+#preise h2 span,.pc-out .pc-tag{color:#ff992f}
+.pc-tag{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:850}
+.pc-grid{display:grid;grid-template-columns:1.32fr 1fr;gap:24px;margin-top:28px;align-items:start}
+.pc-input,.pc-out{min-width:0;background:white;border-radius:20px;padding:clamp(18px,2.4vw,36px);box-shadow:0 6px 26px #10262909}
+.pc-out{background:#10222b;color:white;overflow-wrap:anywhere}
+#preise label{display:block;font-weight:750;font-size:.9rem;min-width:0}
+#preise :is(input,select){display:block;width:100%;border:1px solid #adbbbe;border-radius:9px;background:#fff;color:#10222b;padding:12px 9px;margin:5px 0 0;font:500 1rem/1.35 Manrope,Arial,sans-serif;min-height:48px}
+#preise input[aria-invalid=true]{border:2px solid #ae3714}
+.pc-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:15px}
+.pc-row,.pc-line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pc-row{margin-bottom:13px;font-size:1.05rem}
+.pc-job+.pc-job{border-top:1px solid #dae1e2;padding-top:22px;margin-top:22px}
+#preise button{border:0;background:none;font:inherit;font-weight:750;text-decoration:underline;text-underline-offset:4px;padding:8px 0}
+#preise #addJob{border:1px dashed #7c9198;border-radius:10px;width:100%;text-decoration:none;padding:14px;margin:20px 0}
+#preise button:hover{color:#a44900}
+#preise .pc-help{font-size:.86rem;color:#475b62;margin-top:12px}
+#sum{display:block;font-size:clamp(1.7rem,3vw,2.8rem);letter-spacing:-.045em;line-height:1.2;margin:.4em 0;font-variant-numeric:tabular-nums}
+.pc-small,#statusPrice{font-size:.86rem;color:#d0dde0}
+.pc-line{font-size:.92rem;padding:13px 0;border-bottom:1px solid #ffffff35;flex-wrap:wrap}
+.pc-line small{width:100%;color:#d0dde0}
+#bill{margin:12px 0 18px}
+#preise .cta{display:flex;text-align:center;white-space:normal;margin-top:20px;justify-content:center}
+#preise #printJob{color:white;width:100%;font-size:.9rem;margin:6px 0}
+#preise [hidden]{display:none}
+@media(min-width:921px) and (max-width:1180px){#nav{gap:12px}#nav a{font-size:.9rem}}
+@media(max-width:850px){.pc-grid{grid-template-columns:1fr;gap:14px}}
+@media(max-width:540px){.pc-fields{grid-template-columns:1fr;gap:10px}#preise .wrap{width:93%}}
+@media print{
+body.pc-print>:not(main),body.pc-print main>:not(#preise),.pc-print .pc-input,.pc-print #preise :is(a,button),.pc-print #preistitel+p{display:none!important}
+.pc-print #preise,.pc-print .pc-out{background:white;padding:0}
+.pc-print #preise *{color:black!important}
+.pc-print .pc-grid{display:block}
+.pc-print .pc-line{break-inside:avoid;border-color:#aaa}
+.pc-print .pc-out:after{content:"G&T Sauberstark GbR · Herne · 0176 64951829 · gtsauberstarkgbr.com"}
+}
