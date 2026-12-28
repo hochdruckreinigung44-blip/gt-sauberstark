@@ -104,6 +104,74 @@ function label(text,input){
  l.append(text,input);
  return l;
 }
+const aliases={
+ door:"zimmertür tür einbauen montieren austauschen türen wechseln türrahmen",
+ leaf:"türblatt tauschen tür wechseln",frame:"türrahmen türzarge einbauen",
+ glass:"glastür einbauen",slide:"schiebetür einbauen",entry:"eingangstür einbauen wohnungstür",
+ sill:"fensterbrett innen fensterbänke einbauen wechseln",outside:"fensterbrett außen fensterbänke einbauen",
+ reveal:"fensterlaibung leibung fensterverkleidung",hatch:"wartungsklappe",pipe:"rohre verkleiden",
+ wall:"rigips gipskarton trockenbau wand einziehen zwischenwand raumteiler zimmer teilen trennwände bauen",
+ ceiling:"rigips gipskarton trockenbau decken abhängen abgehängte decke",
+ lining:"rigips wand verkleiden",skim:"wände glätten spachteln q2 q3 q4",slope:"dachausbau rigips",
+ strip:"abriss wand entfernen abreißen",repair:"löcher rigips reparieren",floor:"boden ausgleichen schüttung estrich",
+ clean:"putzen gebäudereinigung",glassClean:"fenster putzen glasreinigung",wash:"einfahrt terrasse steine reinigen",
+ clear:"wohnung haus keller garage räumen haushaltsauflösung entrümpeln",spots:"lampen decke bohrungen",
+ panels:"akustik wandpaneele",paper:"tapete ablösen",removeFloor:"teppich laminat raus entfernen",
+ garden:"gartenarbeit",hedge:"heckenschnitt",lawn:"rasenmähen",cabinet:"möbel aufbau",
+ skirting:"fußleisten fussleisten",assembly:"möbel aufbauen montage",kitchen:"küche demontieren küchenabbau"
+};
+const normalizeSearch=text=>text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+ .replace(/ß/g,"ss").replace(/([aou])e/g,"$1").replace(/[^a-z0-9]+/g," ").trim();
+const searchIndex=Object.entries(options).map(([key,o])=>({
+ key,title:o[0],name:normalizeSearch(o[0]),tokens:normalizeSearch([o[0],o[2],aliases[key]].join(" "))
+}));
+function attachSearch(job,menu){
+ const box=document.createElement("div");
+ box.className="pc-search";
+ box.innerHTML='<label>Arbeit suchen<input type="search" placeholder="z. B. Tür, Rigips, Fensterbank" autocomplete="off" maxlength="80" enterkeyhint="search"></label><div role="status"></div><div class="pc-results" hidden></div>';
+ const input=box.querySelector("input"), status=box.children[1], list=box.lastElementChild;
+ job.insertBefore(box,menu.parentElement);
+ function clear(){
+   input.value="";list.hidden=true;list.replaceChildren();status.textContent="";
+ }
+ function filter(e){
+   e.stopPropagation();
+   const query=normalizeSearch(input.value);
+   list.replaceChildren();status.textContent="";list.hidden=!query;
+   if(!query)return;
+   const words=query.split(" ");
+   const results=searchIndex.filter(item=>words.every(w=>item.tokens.includes(w)))
+     .sort((a,b)=>Number(b.name.includes(query))-Number(a.name.includes(query)));
+   status.textContent=results.length ? results.length+" Treffer · zum Auswählen antippen" : "Keine Treffer. Anderen Begriff eingeben oder unten aus der Liste wählen.";
+   list.hidden=!results.length;
+   for(const hit of results){
+     const btn=document.createElement("button");
+     btn.type="button";btn.textContent=hit.title;
+     btn.onclick=()=>{
+       clear();menu.value=hit.key;
+       menu.dispatchEvent(new Event("change"));
+       menu.focus({preventScroll:true});
+       menu.scrollIntoView({block:"nearest"});
+     };
+     list.append(btn);
+   }
+ }
+ input.addEventListener("input",filter);
+ input.onchange=e=>e.stopPropagation();
+ menu.addEventListener("change",clear);
+ box.onkeydown=e=>{
+   if(e.isComposing)return;
+   if(e.key==="Escape"){clear();input.focus()}
+   if(e.key==="Enter"&&e.target===input){e.preventDefault();list.firstElementChild?.click()}
+   if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+     e.preventDefault();
+     if(e.target===input)list.firstElementChild?.focus();
+     else if(e.key==="ArrowUp")(e.target.previousElementSibling||input).focus();
+     else e.target.nextElementSibling?.focus();
+   }
+ };
+ return input;
+}
 function add(kind="door"){
  const job=document.createElement("div");
  job.className="pc-job";
@@ -153,8 +221,9 @@ function add(kind="door"){
  }
  menu.addEventListener("change",build);
  job.querySelector("button").onclick=()=>{job.remove();update();get("addJob").focus()};
+ const search=attachSearch(job,menu);
  build();
- return menu;
+ return arguments.length ? menu : search;
 }
 function update(){
  const rows=[];
