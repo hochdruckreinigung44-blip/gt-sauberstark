@@ -59,7 +59,7 @@ function price(kind,v){
  const count=v.pcs||v.length||(wall?v.w*v.h:v.hours?v.hours*(v.team+1):v.qty);
  let rate=base;
  const materials={door:[180,350],leaf:[95,200],frame:[90,180],glass:[260,520],slide:[200,440],hatch:[30,65],skirting:[4,10],trim:[10,25]};
- if(v.supply) rate=plus(rate,materials[kind]);
+ if(v.supply && kind!=="entry") rate=plus(rate,materials[kind]);
  if(kind==="sill"){
    const perMetre=[[0,0],[30,55],[60,105],[95,170]][v.board];
    rate=times(plus(rate,perMetre),Math.max(1,v.width/100)*(v.depth===1?1.25:1));
