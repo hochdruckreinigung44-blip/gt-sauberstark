@@ -166,6 +166,11 @@ const services = {
     ]
   },
 
+  boden:{
+    name:"Bodenverlegung",
+    works:["Klickvinyl · schwimmend","Klebevinyl · vollflächig verklebt","Laminat · schwimmend","Untergrund vorbereiten","Trittschalldämmung","Sockelleisten","Übergangsprofile","Altbelag entfernen"],
+    extras:[{label:"Bodenbelag",options:["Noch offen","Material vorhanden","Lieferung durch G&T"]}]
+  },
   montage:{
     name:"Montagehilfe",
     works:[
