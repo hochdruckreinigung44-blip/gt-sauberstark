@@ -252,6 +252,15 @@ function add(kind="door"){
  build();
  return arguments.length ? menu : search;
 }
+function travelQuote(value){
+ const raw=value.trim();
+ if(!raw) return {fee:null,distance:"Entfernung noch offen"};
+ if(!/^\d+(?:[.,]\d{1,2})?$/.test(raw))
+   return {error:"Bitte Kilometer ab 0 mit bis zu zwei Nachkommastellen eingeben."};
+ const km=Number(raw.replace(",","."));
+ const distance=km.toLocaleString("de-DE")+" km ab Herne · einfache Strecke";
+ return {fee:km>50?null:km,distance};
+}
 function update(){
  const rows=[];
  let invalid="",grand=[0,0],custom=false,hasLabour=false,other=false,quote=false;
@@ -289,12 +298,14 @@ function update(){
    rows.push([opt[0],result.custom?"Auf Anfrage":(labourOnly?"Arbeit ":"")+range(result.total),details.join(" · "),result.custom?"Bitte Maße, Untergrund oder Ausführung mit uns klären.":result.line]);
  }
  const travel=get("travel");
- const fee=[0,35,75,null][travel.selectedIndex];
- custom ||= fee===null;
- if(!invalid) rows.push(["Anfahrt",fee===null?"Auf Anfrage":fee?(hasLabour?"Separat · ":"")+euro(fee):"Inklusive",travel.value]);
+ const {fee,distance,error}=travelQuote(travel.value);
+ travel.setAttribute("aria-invalid",String(!!error));
+ invalid ||= error;
+ const travelText=fee===null?"Auf Anfrage":euro(fee);
+ get("travelPrice").textContent=error||"Anfahrt: "+travelText;
+ if(!invalid) rows.push(["Anfahrt · separat",travelText,distance]);
  if(invalid) rows.length=0;
- const travelIncluded=hasLabour?0:(fee||0);
- const estimate=range([Math.floor((grand[0]+travelIncluded)/5)*5,Math.ceil((grand[1]+travelIncluded)/5)*5]);
+ const estimate=range([Math.floor(grand[0]/5)*5,Math.ceil(grand[1]/5)*5]);
  const cost=custom&&!grand[0]?"Auf Anfrage":estimate;
  const partial=custom&&grand[0]>0;
  const title=hasLabour?(other?"Leistungen ohne Baumaterial":"Nur Arbeitskosten"):"Ihr Kostenrahmen";
@@ -302,7 +313,7 @@ function update(){
  get("liveCost").previousElementSibling.textContent=partial?"Teilbetrag":hasLabour?(other?"Leistungen":"Arbeit"):"Richtpreis";
  const note=[
    hasLabour?(quote?"Materialpreis auf Anfrage.":"Material wird von Ihnen gestellt."):"",
-   hasLabour&&fee!==0?"Anfahrt separat.":"",
+   fee===null?"Anfahrt separat auf Anfrage.":"Anfahrt separat: "+travelText+".",
    custom?"Offene Positionen sind nicht eingerechnet.":"",
    "Unverbindlich auf 5 € gerundet."
  ].filter(Boolean).join(" ");
@@ -334,7 +345,7 @@ get("addJob").onclick=()=>add().focus();
 get("resetJobs").onclick=()=>{
  if(!window.confirm("Alle Positionen und die Anfahrt zurücksetzen?")) return;
  items.replaceChildren();
- get("travel").selectedIndex=0;
+ get("travel").value="";
  get("unpick").click();
  add().focus();
 };
