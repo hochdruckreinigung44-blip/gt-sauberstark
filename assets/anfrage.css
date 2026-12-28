@@ -140,3 +140,13 @@
 #anfrage .rq-summary .rq-chat:hover,#anfrage .rq-summary .rq-privacy:hover{color:#ffb75d}
 #anfrage .rq-summary .rq-feedback[data-result="sent"]{color:#a7f4cb}
 @media(max-height:900px){#anfrage .rq-summary{position:static}}
+
+#anfrage #picked{padding:16px;border-radius:12px;background:#dceee6;color:#124330;margin-bottom:16px}
+#anfrage #unpick{border:0;background:transparent;text-decoration:underline;padding:4px}
+#anfrage .photoTip{margin:0 0 16px;font-size:.92rem;color:#344950}
+#anfrage .photoTip summary{cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+#anfrage #waNext{display:block;text-align:center;border-radius:6px;padding:14px;color:#d4ffde;border-color:#76cc9a}
+#anfrage .rq-summary dd{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#anfrage .rq-summary dd[style]{text-align:left}
+#anfrage #shareFiles{margin-bottom:16px;font-size:.9rem}
+#anfrage #intent{margin-bottom:18px}
