@@ -206,7 +206,7 @@ if (direct) {
 const select = field("serviceSelect");
 const number = new Intl.NumberFormat("de-DE", {maximumFractionDigits: 2});
 const drafts = new Map();
-let active;
+let active, picked="";
 let revision = 0;
 
 function works() {
@@ -279,6 +279,7 @@ function projectInfo() {
     ["Projektort", value("city") || "Noch offen"],
     ["Wunschtermin", date ? date.split("-").reverse().join(".") : "Nach Absprache"]
   ];
+  if(picked) return [["Kalkulation",picked], ...details.slice(2)];
   const area = decimal(value("area"));
   const hours = decimal(value("hours"));
   if (area) details.push(["Fläche", area + " m²"]);
@@ -304,7 +305,7 @@ function refresh() {
     const key = document.createElement("dt");
     const item = document.createElement("dd");
     key.textContent = caption;
-    item.textContent = text;
+    item.textContent = text; item.style.whiteSpace="pre-line";
     row.append(key, item);
     return row;
   });
@@ -342,12 +343,12 @@ function showError(id, text) {
 
 function validate() {
   const errors = {
-    works:!works().length && "Bitte wählen Sie mindestens eine Arbeit aus.",
+    works:!picked && !works().length && "Bitte wählen Sie mindestens eine Arbeit aus.",
     date:(field("date").validity.badInput || (value("date") &&
           (value("date") < dateToday() || value("date").length !== 10))) &&
           "Bitte wählen Sie heute oder einen späteren Tag.",
-    area:value("area") && !decimal(value("area")) && "Bitte geben Sie eine Fläche größer als null ein, z. B. 35,5.",
-    hours:value("hours") && !decimal(value("hours")) && "Bitte geben Sie eine Stundenzahl größer als null ein, z. B. 8.",
+    area:!picked && value("area") && !decimal(value("area")) && "Bitte geben Sie eine Fläche größer als null ein, z. B. 35,5.",
+    hours:!picked && value("hours") && !decimal(value("hours")) && "Bitte geben Sie eine Stundenzahl größer als null ein, z. B. 8.",
     customerName:!value("customerName") && "Bitte geben Sie Ihren Namen ein.",
     customerContact:!contactValid(value("customerContact")) && "Bitte geben Sie eine Telefonnummer oder E-Mail-Adresse ein."
   };
@@ -362,7 +363,7 @@ function validate() {
 }
 
 function mailDraft() {
-  const subject = "Projektanfrage – " + services[active].name;
+  const subject = picked ? "Projektanfrage mit Preisschätzung" : "Projektanfrage – " + services[active].name;
   const lines = [
     "Guten Tag,",
     "",
@@ -482,6 +483,7 @@ field("rq-copy").addEventListener("click", async () => {
 for (const [key, service] of Object.entries(services)) select.add(new Option(service.name,key));
 document.querySelectorAll('a[href="#anfrage"][data-service]').forEach(link => {
   link.addEventListener("click", () => {
+    useEstimate("");
     selectService(link.dataset.service);
     if (!link.dataset.work) return;
     const box = Array.from(field("workChecks").querySelectorAll("input"))
@@ -499,6 +501,32 @@ form.addEventListener("input", event => {
   if (id && field(id+"Error")) showError(id, "");
   refresh();
 });
+function useEstimate(text){
+  picked=text;
+  field("picked").hidden=!text;
+  field("regular").hidden=field("rq-details").hidden=!!text;
+  form.querySelector(".rq-note").textContent=text?"Ergänzen Sie Ort und Kontaktdaten. * Pflichtfeld":"Wählen Sie die Arbeiten aus. * Pflichtfeld";
+  refresh();
+}
+field("unpick").onclick=()=>useEstimate("");
+document.addEventListener("useprice",e=>useEstimate(e.detail.summary));
+document.addEventListener("pricechange",e=>{if(picked) useEstimate(e.detail)});
+if(navigator.share && navigator.canShare){
+  field("shareJob").hidden=field("shareFiles").hidden=false;
+  field("shareJob").onclick=async()=>{
+    if(!validate()) return;
+    const files=[...field("photos").files];
+    const payload={text:mailDraft().body};
+    if(files.length) payload.files=files;
+    try{
+      if(!navigator.canShare(payload)) throw Error();
+      await navigator.share(payload);
+      field("rq-status").textContent="Bitte prüfen Sie den Versand in Ihrer App.";
+    }catch(error){
+      if(error.name!=="AbortError") field("rq-status").textContent="Teilen nicht möglich. Bitte kopieren Sie den Text und fügen Sie die Dateien in Ihrer App hinzu.";
+    }
+  };
+}
 field("date").min = dateToday();
 selectService("trockenbau");
 form.hidden = false;
