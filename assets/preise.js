@@ -254,12 +254,12 @@ function add(kind="door"){
 }
 function travelQuote(value){
  const raw=value.trim();
- if(!raw) return {fee:null,distance:"Entfernung noch offen"};
- if(!/^\d+(?:[.,]\d{1,2})?$/.test(raw))
-   return {error:"Bitte Kilometer ab 0 mit bis zu zwei Nachkommastellen eingeben."};
- const km=Number(raw.replace(",","."));
+ if(!raw) return {fee:null,distance:"Entfernung noch offen",label:"Kilometer eingeben"};
+ const match=raw.match(/^(\d+(?:[.,]\d{0,2})?|[.,]\d{1,2})\s*(?:km|kilometer)?$/i);
+ if(!match) return {fee:null,error:"Bitte eine Entfernung wie 25 km oder 12,5 eingeben."};
+ const km=Number(match[1].replace(",","."));
  const distance=km.toLocaleString("de-DE")+" km ab Herne · einfache Strecke";
- return {fee:km>50?null:km,distance};
+ return {fee:km>50?null:km,distance,label:km>50?"Auf Anfrage (über 50 km)":euro(km)};
 }
 function update(){
  const rows=[];
@@ -298,12 +298,12 @@ function update(){
    rows.push([opt[0],result.custom?"Auf Anfrage":(labourOnly?"Arbeit ":"")+range(result.total),details.join(" · "),result.custom?"Bitte Maße, Untergrund oder Ausführung mit uns klären.":result.line]);
  }
  const travel=get("travel");
- const {fee,distance,error}=travelQuote(travel.value);
+ const {fee,distance,error,label:travelText}=travelQuote(travel.value);
  travel.setAttribute("aria-invalid",String(!!error));
  invalid ||= error;
- const travelText=fee===null?"Auf Anfrage":euro(fee);
- get("travelPrice").textContent=error||"Anfahrt: "+travelText;
- if(!invalid) rows.push(["Anfahrt · separat",travelText,distance]);
+
+ get("travelPrice").textContent=error||(fee===null?"Anfahrt · "+travelText:distance+" × 1 €/km = "+travelText);
+ if(!invalid) rows.push(["Anfahrt · separat",travel.value.trim()?travelText:"Noch offen",distance]);
  if(invalid) rows.length=0;
  const estimate=range([Math.floor(grand[0]/5)*5,Math.ceil(grand[1]/5)*5]);
  const cost=custom&&!grand[0]?"Auf Anfrage":estimate;
@@ -313,7 +313,7 @@ function update(){
  get("liveCost").previousElementSibling.textContent=partial?"Teilbetrag":hasLabour?(other?"Leistungen":"Arbeit"):"Richtpreis";
  const note=[
    hasLabour?(quote?"Materialpreis auf Anfrage.":"Material wird von Ihnen gestellt."):"",
-   fee===null?"Anfahrt separat auf Anfrage.":"Anfahrt separat: "+travelText+".",
+   !travel.value.trim()?"Anfahrt noch offen.":"Anfahrt separat: "+travelText+".",
    custom?"Offene Positionen sind nicht eingerechnet.":"",
    "Unverbindlich auf 5 € gerundet."
  ].filter(Boolean).join(" ");
@@ -366,6 +366,7 @@ for(const [kind,name] of [["door","Tür"],["clickVinyl","Klickvinyl"],["glueViny
 get("addJob").after(quick);
 root.oninput=update;
 root.onchange=update;
+window.addEventListener("pageshow",update);
 add();
 root.hidden=false;
 })();
