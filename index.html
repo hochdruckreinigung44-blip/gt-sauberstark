@@ -22,7 +22,7 @@
   <link rel="icon" href="assets/gt.svg">
   <link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="assets/seite.css?v=5">
-  <script src="assets/hinweis.js?v=4" defer></script>
+  <script src="assets/hinweis.js?v=6" defer></script>
   <link rel="stylesheet" href="assets/anfrage.css?v=5">
   <script type="application/ld+json">
   {
@@ -86,8 +86,10 @@
     }
   }
   </script>
-  <script src="assets/seite.js?v=4" defer></script>
-  <script src="assets/anfrage.js?v=5" defer></script>
+  <script src="assets/seite.js?v=6" defer></script>
+  <script src="assets/anfrage.js?v=6" defer></script>
+<link rel="stylesheet" href="assets/preise.css?v=1">
+<script src="assets/preise.js?v=1" defer></script>
 </head>
 <body id="start">
 <a class="skip" href="#inhalt">Zum Inhalt</a>
@@ -108,7 +110,7 @@
     <nav id="nav" aria-label="Hauptmenü">
       <a href="#leistungen">Leistungen</a>
       <a href="#referenzen">Referenzen</a>
-      <a href="#betrieb">Über uns</a>
+      <a href="#preise">Preise</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
     <a class="phone" href="tel:+4917664951829" aria-label="0176 64951829 anrufen"><svg class="ic"><use href="#telefon"/></svg><span>0176 64951829</span></a>
@@ -140,8 +142,8 @@
         <h1 id="titel">Trockenbau &amp;<br>Innenausbau<span>.</span></h1>
         <p class="claim">Ob Trennwand, abgehängte Decke oder glatte Wandfläche – wir übernehmen den Ausbau Ihrer Wohn- und Gewerberäume in Herne und Umgebung.</p>
         <div class="btns">
-          <a class="cta" href="#anfrage"><svg class="ic"><use href="#mail"/></svg>Projekt anfragen</a>
-          <a class="cta subtle" href="#referenzen"><svg class="ic"><use href="#bilder"/></svg>Referenzen ansehen</a>
+          <a class="cta" href="#preise">Preis berechnen</a>
+          <a class="cta subtle" href="#anfrage">Projekt anfragen</a>
         </div>
         <a class="chat-link" href="https://wa.me/4917664951829" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#chat"/></svg>Per WhatsApp anfragen</a>
       </div>
@@ -184,6 +186,27 @@
       </details>
     </div>
   </section>
+<section id="preise" hidden aria-labelledby="preistitel">
+<div class="wrap">
+<p class="pc-tag">G&amp;T  /  Preisrechner</p>
+<h2 id="preistitel">Was kostet Ihr Projekt<span>?</span></h2>
+<p>Richtpreis direkt sehen, auch ohne Kontaktdaten. Sie können mehrere Arbeiten an derselben Adresse kombinieren.</p>
+<div class="pc-grid">
+<div class="pc-input">
+<div id="items"></div>
+<button id="addJob" type="button">＋ Weitere Arbeit hinzufügen</button>
+<label>Entfernung ab Herne · einfache Strecke<select id="travel"><option>Bis 10 km</option><option>Über 10 bis 25 km</option><option>Über 25 bis 50 km</option><option>Über 50 km oder unklar</option></select></label>
+</div>
+<aside class="pc-out">
+<p class="pc-tag">Ihr Kostenrahmen</p>
+<div aria-live="polite" aria-atomic="true"><strong id="sum"></strong><p id="statusPrice"></p></div>
+<div id="bill"></div>
+<p class="pc-small">Geschätzter Gesamtpreis für Privatkunden einschließlich aller anfallenden Steuern. Für einen zusammenhängenden Einsatz bei freiem Zugang. Sonderleistungen nach Absprache. Verbindlich ist erst unser individuelles Angebot.</p>
+<a class="cta" id="take" href="#anfrage">Preisrahmen passt · anfragen →</a>
+<button id="printJob" type="button">Drucken / als PDF sichern</button>
+<p class="pc-small">Wir prüfen zuerst Ihre Angaben und Fotos. Einen Termin vor Ort vereinbaren wir bei Bedarf.</p>
+</aside>
+</div></div></section>
   <section class="portfolio pad" id="referenzen">
     <div class="wrap">
       <p class="eyebrow">Referenzen</p>
@@ -222,7 +245,7 @@
       <div>
         <p class="eyebrow">Über uns</p>
         <h2>Ihr Team aus Herne<span>.</span></h2>
-        <p>Wir sind Alexandru Gafon und Omer Tafili, die Gesellschafter von G&amp;T Sauberstark. Unser Schwerpunkt ist der Trockenbau in Herne und im Ruhrgebiet.</p>
+        <p>Wir sind Alexandru-Emilian Gafon und Omer Tafili, die Gesellschafter von G&amp;T Sauberstark. Unser Schwerpunkt ist der Trockenbau in Herne und im Ruhrgebiet.</p>
         <p>Wir übernehmen einzelne Räume ebenso wie Arbeiten als Nachunternehmer. Bei gewerblichen Projekten stimmen wir die Ausführung direkt mit Ihrer Bauleitung ab.</p>
         <a class="inline-tel" href="tel:+4917664951829"><svg class="ic"><use href="#telefon"/></svg>0176 64951829</a>
       </div>
@@ -245,7 +268,7 @@
       <div class="answers">
         <details>
           <summary>Was kostet eine Trockenbauwand?</summary>
-          <p>Der Preis hängt von der Wandfläche, der Beplankung und der gewünschten Oberfläche ab. Auch Türöffnungen und Dämmung spielen eine Rolle. Für eine erste Einschätzung helfen uns die Länge und Höhe der Wand sowie ein Foto vom Raum.</p>
+          <p><a href="#preise">Berechnen Sie hier Ihren Richtpreis.</a> Der Preis hängt von der Wandfläche, der Beplankung und der gewünschten Oberfläche ab. Auch Türöffnungen und Dämmung spielen eine Rolle. Für eine erste Einschätzung helfen uns die Länge und Höhe der Wand sowie ein Foto vom Raum.</p>
         </details>
         <details>
           <summary>Welche Spachtelqualität brauche ich?</summary>
@@ -279,13 +302,14 @@
       <div class="form-check" aria-hidden="true"><label for="website">Dieses Feld bitte leer lassen</label><input id="website" type="text" tabindex="-1" autocomplete="off"></div>
       <div class="rq-fields">
         <p class="rq-note">Wählen Sie eine oder mehrere Arbeiten aus. Felder mit * sind Pflichtfelder.</p>
-        <label for="serviceSelect">Leistung *</label>
+        <div id="picked" hidden><b>Preisschätzung übernommen</b><br><a href="#preise">Berechnung ändern</a> · <button type="button" id="unpick">Entfernen</button></div>
+        <div id="regular"><label for="serviceSelect">Leistung *</label>
         <select id="serviceSelect" required></select>
         <fieldset>
           <legend>Gewünschte Arbeiten *</legend>
           <div id="workChecks"></div>
           <p class="rq-error" id="worksError" hidden></p>
-        </fieldset>
+        </fieldset></div>
         <div class="rq-row">
           <div>
             <label for="city">Projektort</label>
@@ -313,6 +337,8 @@
           </div>
           <div id="extraFields" class="rq-row"></div>
         </details>
+        <div id="shareFiles" hidden><label for="photos">Fotos oder PDF zum Teilen (optional)</label><input id="photos" type="file" accept="image/*,application/pdf" multiple>
+        <p>Nur über „Mit Anhängen teilen“. Für E-Mail-Entwürfe bitte Fotos oder Pläne in der Mail-App anhängen.</p></div>
         <label for="message">Ihre Nachricht</label>
         <textarea id="message" rows="3" maxlength="1500" placeholder="Was sollen wir bei Ihrem Projekt beachten?"></textarea>
         <div class="rq-row">
@@ -336,6 +362,7 @@
           <span id="submit-label">E-Mail vorbereiten</span>
         </button>
         <button class="rq-copy" type="button" id="rq-copy">Anfragetext kopieren</button>
+        <button class="rq-copy" type="button" id="shareJob" hidden>Mit Anhängen teilen</button>
         <p class="rq-feedback" id="rq-status" role="status"></p>
         <div id="rq-manual" hidden>
           <label for="rq-text">Anfragetext zum Kopieren</label>
