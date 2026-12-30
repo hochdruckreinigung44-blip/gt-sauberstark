@@ -296,9 +296,34 @@ function projectInfo() {
   return details;
 }
 
+// Preserve the original destinations when the customer removes the estimate.
+const contactLinks = Array.from(document.querySelectorAll(
+  'a[href^="mailto:" i], a[href^="https://wa.me/"]'
+), link => ({link, original:link.getAttribute("href")}));
+
+function updateContactLinks() {
+  const draft = picked ? mailDraft() : null;
+  for (const {link, original} of contactLinks) {
+    link.href = !draft ? original : original.startsWith("mailto:")
+      ? draft.href : original + "?text=" + encodeURIComponent(draft.body);
+  }
+  field("waNext").hidden = !picked;
+  field("waNext").textContent = picked ? "Mit Kalkulation in WhatsApp öffnen" : "WhatsApp öffnen und Text einfügen";
+}
+
+// Keep a copy available if an app truncates an unusually long link.
+for (const {link} of contactLinks) {
+  link.addEventListener("click", () => {
+    if (!picked || link.href.length <= 1800) return;
+    field("rq-manual").hidden = false;
+    field("rq-text").value = mailDraft().body;
+    field("rq-status").textContent = "Falls Ihre App die Anfrage kürzt, können Sie den vollständigen Text hier kopieren.";
+  });
+}
+
 function refresh() {
   ++revision;
-  field("waNext").hidden=true;
+  updateContactLinks();
   if (!sending) {
     form.querySelector(".rq-submit").disabled = false;
     field("submit-label").textContent = direct ? "Anfrage senden" : "E-Mail vorbereiten";
@@ -380,10 +405,9 @@ function mailDraft() {
     ...projectInfo().map(([caption, text]) => caption + ": " + text),
     "",
     ...(value("message") ? [value("message"), ""] : []),
-    "Für Rückfragen erreichen Sie mich unter " + value("customerContact") + ".",
-    "",
+    ...(value("customerContact") ? ["Für Rückfragen erreichen Sie mich unter " + value("customerContact") + ".", ""] : []),
     "Mit freundlichen Grüßen",
-    value("customerName")
+    ...(value("customerName") ? [value("customerName")] : [])
   ];
   const body = lines.join("\n").replace(/\r?\n/g, "\r\n");
   const href = "mailto:" + recipient + "?subject=" + encodeURIComponent(subject) +
@@ -466,7 +490,8 @@ form.addEventListener("submit", event => {
   if (direct) return submitDirect();
   const {body, href} = mailDraft();
   if (href.length > 1800) {
-    manual(body, "Der Text ist zu lang für einen E-Mail-Link. Bitte kopieren Sie ihn vollständig in eine neue E-Mail.");
+    manual(body, picked ? "Bei langen Anfragen kann Ihr E-Mail-Programm den Text kürzen. Falls nötig, kopieren Sie hier die vollständige Anfrage." : "Bitte kopieren Sie den vollständigen Text in eine neue E-Mail.");
+    if (picked) window.location.href = href;
     return;
   }
   field("rq-manual").hidden = true;
@@ -483,7 +508,7 @@ field("rq-copy").addEventListener("click", async () => {
     if (stamp !== revision) return;
     field("rq-manual").hidden = true;
     field("waNext").hidden=false;
-    field("rq-status").textContent = "Text kopiert. In WhatsApp oder eine E-Mail an " + recipient + " einfügen und absenden.";
+    field("rq-status").textContent = picked ? "Text kopiert. Der WhatsApp-Link enthält bereits Ihre Kalkulation." : "Text kopiert. In WhatsApp oder eine E-Mail an " + recipient + " einfügen und absenden.";
   } catch {
     if (stamp === revision) manual(body, "Bitte kopieren Sie den markierten Text in Ihre E-Mail.");
   }
